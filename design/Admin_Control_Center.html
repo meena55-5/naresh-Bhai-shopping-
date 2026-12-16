@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control Center — Naresh Bhai Footwear Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="48acbdb71c5497da===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563eb',
+        'primary-hover': '#1d4ed8',
+        'on-primary': '#ffffff',
+        secondary: '#64748b',
+        neutral: '#0f172a',
+        accent: '#f59e0b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Roboto"', 'sans-serif'],
+        display: ['"Google Sans"', 'sans-serif'],
+        headline: ['"Google Sans"', 'sans-serif'],
+        title: ['"Google Sans"', 'sans-serif'],
+        body: ['"Roboto"', 'sans-serif'],
+        label: ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-dim text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Admin Header -->
+    <header class="sticky top-0 z-30 bg-neutral text-on-primary border-b border-secondary/30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-title-lg text-on-primary">Admin Control Center</h1>
+            <p class="font-label text-label-sm text-on-primary">Role-Based Access: Super Admin · 2FA Secured · Fraud Shield Active</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-success/20 text-on-primary font-label text-label-sm">Auto Backup: 02:00 AM OK</span>
+          <a href="../seller-verification/SellerVerification.html" class="px-3.5 py-2 rounded-lg bg-accent text-neutral font-body text-body-sm font-medium">Seller KYC Queue (4)</a>
+          <a href="../homepage/Homepage.html" class="px-3.5 py-2 rounded-lg bg-surface text-text-primary font-body text-body-sm font-medium">View Live Site</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-8">
+
+      <!-- 8 Core KPI Metrics -->
+      <section aria-label="Marketplace KPIs" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-surface border border-border rounded-xl p-5 shadow-sm">
+          <p class="font-label text-label-sm text-text-secondary">Total Sales</p>
+          <p class="font-headline text-headline-md text-text-primary tabular-nums mt-1">₹84,62,900</p>
+          <p class="font-label text-label-sm text-primary-hover font-medium mt-1">+22.1% YoY</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-5 shadow-sm">
+          <p class="font-label text-label-sm text-text-secondary">Total Orders</p>
+          <p class="font-headline text-headline-md text-text-primary tabular-nums mt-1">12,480</p>
+          <p class="font-label text-label-sm text-text-secondary tabular-nums mt-1">Pending: 142 · Delivered: 11,980 · Cancelled: 358</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-5 shadow-sm">
+          <p class="font-label text-label-sm text-text-secondary">Total Customers &amp; Sellers</p>
+          <p class="font-headline text-headline-md text-text-primary tabular-nums mt-1">48,210 / 318</p>
+          <p class="font-label text-label-sm text-primary font-medium mt-1">B2B + Retail Verified</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-5 shadow-sm">
+          <p class="font-label text-label-sm text-text-secondary">Total Products</p>
+          <p class="font-headline text-headline-md text-text-primary tabular-nums mt-1">3,840 SKUs</p>
+          <p class="font-label text-label-sm text-text-secondary mt-1">14 Active Categories</p>
+        </div>
+      </section>
+
+      <!-- Management Modules Grid -->
+      <section aria-label="Admin Management Modules" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><span class="material-symbols-outlined">inventory</span></span>
+            <h2 class="font-title text-title-lg text-text-primary">Product &amp; Category</h2>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary">Approve listings, manage 14 footwear categories, and monitor low stock alerts.</p>
+          <span class="font-label text-label-sm text-primary font-medium">3,840 Active Products →</span>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><span class="material-symbols-outlined">group</span></span>
+            <h2 class="font-title text-title-lg text-text-primary">Customer &amp; Seller</h2>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary">Manage buyer accounts, B2B tiers, and review seller KYC documents.</p>
+          <a href="../seller-verification/SellerVerification.html" class="font-label text-label-sm text-primary font-medium">4 Pending Verifications →</a>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><span class="material-symbols-outlined">payments</span></span>
+            <h2 class="font-title text-title-lg text-text-primary">Payment &amp; Commission</h2>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary">Configure 5% seller commission slabs, UPI/Card settlements, and refunds.</p>
+          <span class="font-label text-label-sm text-primary font-medium">₹4,23,145 Commission →</span>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><span class="material-symbols-outlined">confirmation_number</span></span>
+            <h2 class="font-title text-title-lg text-text-primary">Coupon &amp; Banners</h2>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary">Launch festival discount codes, homepage hero banners, and flash offers.</p>
+          <a href="../marketing-growth/MarketingGrowth.html" class="font-label text-label-sm text-primary font-medium">6 Active Campaigns →</a>
+        </div>
+      </section>
+
+      <!-- Reports Download, Invoice Management, Settings & Security -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-border-subtle pb-3">
+            <h2 class="font-headline text-title-lg text-text-primary">Reports Download &amp; Invoice Management</h2>
+            <button type="button" class="inline-flex items-center gap-1.5 bg-primary text-on-primary font-body text-body-sm font-medium px-4 py-2 rounded-lg">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+              <span>Download GST &amp; Sales PDF</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-body text-body-sm">
+            <div class="p-4 rounded-lg bg-surface-dim border border-border-subtle">
+              <p class="font-label text-label-sm text-text-secondary">Next Auto Invoice</p>
+              <p class="font-medium text-text-primary tabular-nums mt-1">INV-2026-08493</p>
+            </div>
+            <div class="p-4 rounded-lg bg-surface-dim border border-border-subtle">
+              <p class="font-label text-label-sm text-text-secondary">Pending Orders</p>
+              <p class="font-medium text-text-primary tabular-nums mt-1">142 Awaiting Dispatch</p>
+            </div>
+            <div class="p-4 rounded-lg bg-surface-dim border border-border-subtle">
+              <p class="font-label text-label-sm text-text-secondary">Delivered / Cancelled</p>
+              <p class="font-medium text-text-primary tabular-nums mt-1">11,980 / 358</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-4">
+          <h2 class="font-headline text-title-lg text-text-primary border-b border-border-subtle pb-3">Website Settings &amp; Security</h2>
+          <ul class="flex flex-col gap-2.5 font-body text-body-sm">
+            <li class="flex items-center justify-between"><span class="text-text-secondary">Secure Admin Login (2FA)</span><span class="font-medium text-primary-hover">Enabled</span></li>
+            <li class="flex items-center justify-between"><span class="text-text-secondary">Fraud Prevention &amp; COD Risk Check</span><span class="font-medium text-primary-hover">Active</span></li>
+            <li class="flex items-center justify-between"><span class="text-text-secondary">Automated Daily Cloud Backup</span><span class="font-medium text-text-primary">02:00 AM IST</span></li>
+            <li class="flex items-center justify-between"><span class="text-text-secondary">Role-Based Admin Access</span><span class="font-medium text-primary">4 Roles Configured</span></li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

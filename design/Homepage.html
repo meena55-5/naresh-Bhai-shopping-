@@ -1,0 +1,1034 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naresh Bhai Footwear Marketplace — Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="48acbdb71c5497da===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563eb',
+        'primary-hover': '#1d4ed8',
+        'on-primary': '#ffffff',
+        secondary: '#64748b',
+        neutral: '#0f172a',
+        accent: '#f59e0b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Roboto"', 'sans-serif'],
+        display: ['"Google Sans"', 'sans-serif'],
+        headline: ['"Google Sans"', 'sans-serif'],
+        title: ['"Google Sans"', 'sans-serif'],
+        body: ['"Roboto"', 'sans-serif'],
+        label: ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-neutral text-on-primary py-2 px-6">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <p class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">
+          Free express shipping on footwear orders over $99 · 30-day effortless returns
+        </p>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#special-offers" class="font-label text-label-sm text-on-primary hover:text-accent transition-colors duration-fast" data-design-text-token="label-sm">Track Order</a>
+          <a href="#footer" class="font-label text-label-sm text-on-primary hover:text-accent transition-colors duration-fast" data-design-text-token="label-sm">Store Locator</a>
+          <a href="#footer" class="font-label text-label-sm text-on-primary hover:text-accent transition-colors duration-fast" data-design-text-token="label-sm">Help Center</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Header with Professional Logo, Search Bar & Actions -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border shadow-sm">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-6">
+        <!-- Professional Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="Naresh Bhai Footwear Marketplace Home">
+          <div class="w-11 h-11 rounded-xl bg-primary flex items-center justify-center shadow-sm group-hover:bg-primary-hover transition-colors duration-fast">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 19.5C4 18.1193 5.11929 17 6.5 17H22.5C23.8807 17 25 18.1193 25 19.5V20.5C25 21.3284 24.3284 22 23.5 22H5.5C4.67157 22 4 21.3284 4 20.5V19.5Z" fill="#ffffff"></path>
+              <path d="M6.2 15.5L9.8 7.5C10.1 6.8 10.9 6.5 11.6 6.8L14.5 8.1C15.5 8.6 16.7 8.4 17.5 7.6L19.1 6L23.5 13.8C23.9 14.5 23.4 15.5 22.5 15.5H6.2Z" fill="#f59e0b"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-text-primary leading-tight tracking-tight" data-design-text-token="title-lg">Naresh Bhai</span>
+            <span class="font-label text-label-sm text-text-secondary tracking-wider uppercase" data-design-text-token="label-sm">Footwear Marketplace</span>
+          </div>
+        </a>
+
+        <!-- Search Bar -->
+        <div class="flex-1 min-w-[260px] max-w-xl">
+          <!-- COMPONENT: searchbar-standard -->
+          <form id="marketplace-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full bg-surface-container border border-border rounded-full focus-within:bg-surface focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-colors duration-fast ease-fast">
+            <span class="material-symbols-outlined text-text-secondary pl-4 pr-2 text-title-lg" aria-hidden="true">search</span>
+            <input id="search-input-01" type="search" aria-label="Search footwear, brands, or categories" placeholder="Search sneakers, running shoes, loafers, sandals..." class="w-full bg-transparent border-0 py-2.5 pr-2 font-body text-body-sm text-text-primary placeholder:text-text-secondary focus:ring-0">
+            <button type="submit" aria-label="Submit search" class="mr-1.5 inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-4 py-1.5 rounded-full transition-colors duration-fast ease-fast">
+              <span data-design-text-token="body-sm">Search</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Wishlist" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface hover:bg-surface-container text-text-primary border border-border transition-colors duration-fast ease-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite_border</span>
+          </button>
+
+          <button id="cart-button" type="button" aria-label="Shopping Bag with 3 items" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container hover:bg-surface-dim text-text-primary border border-border transition-colors duration-fast ease-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="font-body text-body-sm font-medium" data-design-text-token="body-sm">Bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="bag-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Navigation Strip -->
+      <nav aria-label="Footwear Categories" class="border-t border-border-subtle bg-surface-dim">
+        <div class="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-between gap-6 overflow-x-auto">
+          <div class="flex items-center gap-6">
+            <a href="#shop-by-category" class="font-body text-body-sm font-medium text-primary whitespace-nowrap" data-design-text-token="body-sm">Categories</a>
+            <a href="#latest-products" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors whitespace-nowrap" data-design-text-token="body-sm">Latest</a>
+            <a href="#trending-products" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors whitespace-nowrap" data-design-text-token="body-sm">Trending</a>
+            <a href="#best-selling" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors whitespace-nowrap" data-design-text-token="body-sm">Best Sellers</a>
+            <a href="#new-arrivals" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors whitespace-nowrap" data-design-text-token="body-sm">New Arrivals</a>
+            <a href="#special-offers" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors whitespace-nowrap" data-design-text-token="body-sm">Special Offers</a>
+            <a href="#discount-products" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors whitespace-nowrap" data-design-text-token="body-sm">Discounts</a>
+            <a href="#recommended-products" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors whitespace-nowrap" data-design-text-token="body-sm">Recommended</a>
+          </div>
+          <span class="hidden lg:inline-flex items-center gap-1.5 font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md text-success" aria-hidden="true">verified</span>
+            100% Authentic Brands
+          </span>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Promotional Banners Section -->
+      <section aria-label="Promotional Banners" class="max-w-7xl mx-auto px-6 pt-8 pb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Primary Hero Banner -->
+          <div class="lg:col-span-12 relative rounded-xl overflow-hidden border border-border min-h-[380px] flex items-center bg-neutral">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvj0dxqlH_vmWe6fBGo_q-NiE78EG8yW4Qs8z2tZsAhKk1T-ym_UustSShqLj4sltU0hNTzvK3MqVCJrVvgtH6dH1ZhmUq0OtKotnUUpwdKl6eYGfubrzpS4-QpBtTd1XFylTAWcE2F3hNMVsadzL7403HLhcNRd6izzrkQX7MhyBe68qcZwdTpetO1vXk07qNswbmIqlIiLx3yM1_-9J6HQ26re5WABeBYIcSvaMngbLKtQ" alt="AeroStride Velocity Pro running sneakers in cobalt blue and white" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="6f04afbca3511ddd===../../images/hero_banner.jpg">
+            <div class="absolute inset-0 bg-gradient-to-r from-neutral via-neutral/85 to-neutral/20"></div>
+            <div class="relative z-10 max-w-xl p-8 md:p-12 flex flex-col items-start gap-4">
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-3 py-1 rounded-full bg-accent text-neutral font-label text-label-sm font-medium">
+                <span data-design-text-token="label-sm">Season Flagship Release</span>
+              </span>
+              <h1 class="font-display text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+                Engineered for Every Mile Ahead
+              </h1>
+              <p class="font-body text-body-md text-on-primary text-pretty max-w-prose" data-design-text-token="body-md">
+                Discover the AeroStride Velocity Pro alongside curated athletic, casual, and handcrafted leather footwear at Naresh Bhai.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <!-- COMPONENT: button-primary -->
+                <a href="#latest-products" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-6 py-3 rounded-lg transition-colors duration-fast ease-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                  <span data-design-text-token="body-sm">Shop New Collection</span>
+                </a>
+                <a href="#discount-products" class="inline-flex items-center justify-center gap-2 bg-surface hover:bg-surface-container text-text-primary font-body text-body-sm font-medium px-6 py-3 rounded-lg transition-colors duration-fast ease-fast">
+                  <span data-design-text-token="body-sm">View Flash Deals</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Promotional Banner 1 -->
+          <a href="#trending-products" class="lg:col-span-6 group relative rounded-xl overflow-hidden border border-border min-h-[220px] flex items-end bg-neutral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVMMMrfFgAJKKuySn3mHfOx8pyqjk9WJZzW1RlvNcLFbVMK0Sn_PCgr-6XX_0jHsA8yJS6bVUrhyiZal_4rfXox8s6U0wd9fH6YOyOQPsRN_fzo_bnEyB1FuneGv9lYb4ueg54VUMhuxM1PyE1CBelaq-mx5K00cABK9pcH8uG49F4_Uuxxp8TE0vAeV4AjvQlT1NZbS_2C5j5nptvtJu7CtgzskBloKNPCaiUOqlhcejTAw" alt="All-terrain trail running boots on wet basalt stone" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-standard ease-standard" data-stitch-original-src="f33975b93232f106===../../images/promo_trail.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral via-neutral/70 to-transparent"></div>
+            <div class="relative z-10 p-6 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-accent font-medium uppercase tracking-wider" data-design-text-token="label-sm">Outdoor Performance</span>
+              <h2 class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">All-Terrain Trail Series</h2>
+              <p class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Waterproof grip built for rugged paths →</p>
+            </div>
+          </a>
+
+          <!-- Secondary Promotional Banner 2 -->
+          <a href="#best-selling" class="lg:col-span-6 group relative rounded-xl overflow-hidden border border-border min-h-[220px] flex items-end bg-neutral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmTtan5i3O8Jry_Fr1wCLsXwtWifTWNXYtk8x31cw4KjHtoFAqZ-Xy2EJtshFpJnt91sGx-zj30nCFeSyoqprDHGIHmzdg9YNibwTjcJ-O2ZkFr81tzreMdBoaM8rC2NwNoLxkxUwp3kJpNu8FlmREuhDWYUzXP0Lm94qrn-tqMal8gIJ-m2y5e45MGOBKL2mDJTVd7B1F3zJfjBy4dVoH77p6H-V2LPOjF_SMdfviuLO8ebw" alt="Handcrafted espresso leather Oxford dress shoes" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-standard ease-standard" data-stitch-original-src="f4733c176c47276f===../../images/promo_formal.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral via-neutral/70 to-transparent"></div>
+            <div class="relative z-10 p-6 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-accent font-medium uppercase tracking-wider" data-design-text-token="label-sm">Heritage Craft</span>
+              <h2 class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">Artisan Leather Formals</h2>
+              <p class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Full-grain comfort for office &amp; occasions →</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Shop by Category -->
+      <section id="shop-by-category" aria-label="Shop by Category" class="max-w-7xl mx-auto px-6 py-10 border-t border-border-subtle">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Shop by Category</h2>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Explore footwear for men, women, and kids across every occasion and style.</p>
+          </div>
+          <a href="#latest-products" class="font-body text-body-sm text-primary hover:text-primary-hover transition-colors" data-design-text-token="body-sm">View all styles →</a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4 items-stretch">
+          <a href="#latest-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Men Footwear</span>
+          </a>
+
+          <a href="#latest-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">face_3</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Women Footwear</span>
+          </a>
+
+          <a href="#latest-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">child_care</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Kids Footwear</span>
+          </a>
+
+          <a href="#latest-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">School Shoes</span>
+          </a>
+
+          <a href="#trending-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_run</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Sports Shoes</span>
+          </a>
+
+          <a href="#latest-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_walk</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Casual Shoes</span>
+          </a>
+
+          <a href="#best-selling" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">business_center</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Formal Shoes</span>
+          </a>
+
+          <a href="#trending-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Sneakers</span>
+          </a>
+
+          <a href="#new-arrivals" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">wb_sunny</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Sandals</span>
+          </a>
+
+          <a href="#discount-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">weekend</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Slippers</span>
+          </a>
+
+          <a href="#recommended-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">star</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Heels</span>
+          </a>
+
+          <a href="#recommended-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Flats</span>
+          </a>
+
+          <a href="#new-arrivals" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Safety Shoes</span>
+          </a>
+
+          <a href="#special-offers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-border hover:border-primary rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2.5 h-full transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-11 h-11 rounded-full bg-surface-container group-hover:bg-primary/10 text-primary flex items-center justify-center transition-colors duration-fast">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            </span>
+            <span class="font-body text-body-sm text-text-primary group-hover:text-primary transition-colors" data-design-text-token="body-sm">Socks &amp; Accessories</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 1. Latest Products -->
+      <section id="latest-products" class="max-w-7xl mx-auto px-6 py-10 border-t border-border-subtle">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Latest Products</h2>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Freshly added styles across running, court, and everyday comfort.</p>
+          </div>
+          <a href="#new-arrivals" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover transition-colors" data-design-text-token="body-sm">Browse all latest →</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast ease-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfa1OSPmGqvnmZzn5SxE7ievci6qoSU0jqWxEVnlIEC3amhKLFsa92Fa-lqje-wjR8fIfbt1qFWDVEWGOtuhbzYgUNYNcl2Nk2QBqlR7MHsQXEzv5xG5_SOMARBX1dhK4yjn-bNw3pESL2U054U5edJ6W4oQLF5l-D2QTNtn2q0m3qKmmiE-wnL2d84WoMurRyOIl88k4P6RA1CzJfu9HCzSx-55JwQl1Jl65I88hPr3doT6SafIqZSac" alt="AeroPulse Cobalt Runner" class="w-full h-full object-cover" data-stitch-original-src="2e9e7afcf4248398===../../images/shoe_runner_blue.jpg">
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Running Shoes</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">AeroPulse Cobalt</h3>
+              </header>
+              <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$129.00</span>
+                <button type="button" data-add-bag="AeroPulse Cobalt" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                  <span data-design-text-token="body-sm">Add to Bag</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast ease-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyjuOdukRWx5oEYA6-fUdHHFIByM1cNc6Gkm2pNe5487L-1eKxQhCotJF8NvaSPAnKxixtKgnGxvDwBVn3WCHomamYu9ubRj10uEZESJya0GFUnYjn7ZAFiLC8Sl5_WGyPHiMyaGp8LBaUv0YGZbKfJg7DD8NzHsQBPM5dQCJynHJh0Tp8dg2bBiSjwF4VM4PmzOTXPOlJFnouo1OAvDTji1ZHbTQVbpwJQOKpHg74HOXTQK0COEcL8Rb9ZQ" alt="CourtClassic White Low Sneaker" class="w-full h-full object-cover" data-stitch-original-src="67d9bb2fdcf640b1===../../images/shoe_sneaker_white.jpg">
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Court Sneakers</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">CourtClassic Low</h3>
+              </header>
+              <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$94.00</span>
+                <button type="button" data-add-bag="CourtClassic Low" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                  <span data-design-text-token="body-sm">Add to Bag</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast ease-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAW0rU0tdXEVBRKPoZKwTMunySk_AzaleQXwc-e1YM3q6mALusAobLTrDAP-Q7LPJCMO_2hgiPVqkFLjnU4EZuqskP6uwpUy1S37_HpA-wbVF7y2PiB5AOKuvKu2XhSOX3cYlQklVE3rZ9Ex7H6lpii5YZg627nQInNh0ClpsAu3isMAbl5wE8L04VD5n7aNzHUkw3Sf7ObXilGGaM_7O_BNS8tK-r48VBfoSpWVkRT2W7Jax6DbrO0" alt="CloudKnit Slip-On Trainer" class="w-full h-full object-cover" data-stitch-original-src="3d05ab2a46373db4===../../images/shoe_knit_black.jpg">
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Training Shoes</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">CloudKnit Trainer</h3>
+              </header>
+              <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$108.00</span>
+                <button type="button" data-add-bag="CloudKnit Trainer" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                  <span data-design-text-token="body-sm">Add to Bag</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast ease-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgi4jJ2ePTzyD0E_H9nEDDvepki0YZwKoh1a340cYHUGjEEqruS2ucgk1aKaq0um1Lu_wnGsvL-oIqRTNFAS-HxezCcEzHvzvz9ypoZz1xxbuemJg5u_FNVDcaLE15c-AHm0PEg8k9jGx63fzosb3H6n2KeKaGV4cc4Ict7KQZrnxVsLKAGtTwSZJS8n7x3I7B7sj4v8BJr97usljOSViay82IY2bzDATEbm0ifCZQglGQBUEbEpf6NA" alt="Suede Penny Loafer in Tan" class="w-full h-full object-cover" data-stitch-original-src="3c356acaa5116b7f===../../images/shoe_loafer_tan.jpg">
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Casual Loafers</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Verona Suede Loafer</h3>
+              </header>
+              <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$115.00</span>
+                <button type="button" data-add-bag="Verona Suede Loafer" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                  <span data-design-text-token="body-sm">Add to Bag</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Trending Products -->
+      <section id="trending-products" class="bg-surface-dim py-10 border-t border-border-subtle">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Trending Products</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Most-viewed footwear picks across the marketplace this week.</p>
+            </div>
+            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Updated hourly</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdh5tayqyqDJG3zFs6ocjEdMdig-dvOBB_Q4RVTRnl2h7y2ziKJeIfPwlu8v0XM9j404jOF4DngzgvGAw-ho9sJNWTSEF7oQ-B6JtM2Owbbd49HLNcunKWuLJQFpM_jP9PlePJx4AUJYhSfiP5XGaE4Ulv-sEb-1_tqvdZ1ER9ZvnxjHxNSeckn1FODUGs3XylKWHAEIa08OV3WNYl33Q0Nx6q81mCypg74LCnayt-DUAh_IJv_Q" alt="Metro Retro High-Top Sneaker" class="w-full h-full object-cover" data-stitch-original-src="9cbb10c6b861be93===../../images/shoe_high_top.jpg">
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Trending</span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Street High-Top</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Metro High &#39;86</h3>
+                </header>
+                <div class="flex items-center justify-between">
+                  <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$138.00</p>
+                  <span class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">4.9 ★</span>
+                </div>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAYf8Op8o6n1FeR0xB0auoymWFT2RfdOC1FzAwEwsJb1TdmWoHupY8XxXY9L-cPkSCfF3FVbAmzC_xgwpjfp6N_dtEbiBHUxbjXvqCPHN8v7T3gLMOrKuJJouaq6ZVhaEmnO37V-Hr8WdBfaV7mIfhNrNRC8DM2BQf2arrzhLhhv_4lmAHDjyr8Vooi9SbnxI7AS5qxSQ5Yrr86cahWaretrzvUmK2XQNL3pQMbgbufEeYNqX3JjQcsE4" alt="RidgeGrip Trail Hiker" class="w-full h-full object-cover" data-stitch-original-src="db1b8aea8ca9a52c===../../images/shoe_trail_slate.jpg">
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Trending</span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Trail &amp; Hiking</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">RidgeGrip GTX</h3>
+                </header>
+                <div class="flex items-center justify-between">
+                  <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$154.00</p>
+                  <span class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">4.8 ★</span>
+                </div>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSlc0nGE7w5xSiryoOssL-1NF13CUa-Hn7q3QFz8CHO6q5FovGQROjZUQng0P1hbRtYdyFGin1KKv5-XUEGh5yxUvkhTxDql70kqKzRspMpO_unvZf8ZnyevP8SlY1ofo2FkUPnsKxFIOpFsCuC5z1gcTqUVFOKDQZ9-ZQll6pO9ttQa2Bh9B87l4H_Hgx8EhVSuKCxT_SRuFefIRSuTA-AI2fUIHFJryRNKm8Q04BxnHVrmayxIyFhupg" alt="HydroGlide Recovery Slide" class="w-full h-full object-cover" data-stitch-original-src="97b34e058ca85236===../../images/shoe_sandal_sport.jpg">
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Trending</span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Recovery Slides</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">HydroGlide Pro</h3>
+                </header>
+                <div class="flex items-center justify-between">
+                  <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$48.00</p>
+                  <span class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">4.7 ★</span>
+                </div>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfa1OSPmGqvnmZzn5SxE7ievci6qoSU0jqWxEVnlIEC3amhKLFsa92Fa-lqje-wjR8fIfbt1qFWDVEWGOtuhbzYgUNYNcl2Nk2QBqlR7MHsQXEzv5xG5_SOMARBX1dhK4yjn-bNw3pESL2U054U5edJ6W4oQLF5l-D2QTNtn2q0m3qKmmiE-wnL2d84WoMurRyOIl88k4P6RA1CzJfu9HCzSx-55JwQl1Jl65I88hPr3doT6SafIqZSac" alt="Velocity Carbon Pace" class="w-full h-full object-cover" data-stitch-original-src="2e9e7afcf4248398===../../images/shoe_runner_blue.jpg">
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Trending</span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Marathon Racer</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Velocity Carbon</h3>
+                </header>
+                <div class="flex items-center justify-between">
+                  <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$175.00</p>
+                  <span class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">4.9 ★</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Best Selling Products -->
+      <section id="best-selling" class="max-w-7xl mx-auto px-6 py-10 border-t border-border-subtle">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Best Selling Products</h2>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Top-rated customer favorites trusted for daily wear and performance.</p>
+          </div>
+          <a href="#recommended-products" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover transition-colors" data-design-text-token="body-sm">See top 20 →</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyjuOdukRWx5oEYA6-fUdHHFIByM1cNc6Gkm2pNe5487L-1eKxQhCotJF8NvaSPAnKxixtKgnGxvDwBVn3WCHomamYu9ubRj10uEZESJya0GFUnYjn7ZAFiLC8Sl5_WGyPHiMyaGp8LBaUv0YGZbKfJg7DD8NzHsQBPM5dQCJynHJh0Tp8dg2bBiSjwF4VM4PmzOTXPOlJFnouo1OAvDTji1ZHbTQVbpwJQOKpHg74HOXTQK0COEcL8Rb9ZQ" alt="Signature White Leather Sneaker" class="w-full h-full object-cover" data-stitch-original-src="67d9bb2fdcf640b1===../../images/shoe_sneaker_white.jpg">
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="warning" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent text-neutral font-label text-label-sm font-medium">
+                <span data-design-text-token="label-sm">Best Seller</span>
+              </span>
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Everyday Classic</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Signature Court Pro</h3>
+              </header>
+              <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$98.00</span>
+                <button type="button" data-add-bag="Signature Court Pro" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                  <span data-design-text-token="body-sm">Add to Bag</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDs2UrgkmJiFjooSGFzNZ8o6CCoz7udDY-7SvgihMT2Ar-VtVpOtfORBoiRvshmKUKZYPc-FKV6rnE2y8LT12IQ-EWQMVKeZnmax0UGZ0xuh32ODxaYgXdlMU5JQPktAoQOxvSNhmzZLz057TQwdMYIQSFZlBkNffkyQ_-7v1_UEuqn8szoobX3jb6e1m9pdRLFdi8tHD1xj968SS0JuQJ8Y3UVdhw8l0Lv7kcZKrejxYmr6GnhxPMowan5Jwo0" alt="Kensington Espresso Brogue Oxford" class="w-full h-full object-cover" data-stitch-original-src="a050476a910e4101===../../images/shoe_oxford_espresso.jpg">
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="warning" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent text-neutral font-label text-label-sm font-medium">
+                <span data-design-text-token="label-sm">Best Seller</span>
+              </span>
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Formal Leather</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Kensington Brogue</h3>
+              </header>
+              <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$165.00</span>
+                <button type="button" data-add-bag="Kensington Brogue" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                  <span data-design-text-token="body-sm">Add to Bag</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAW0rU0tdXEVBRKPoZKwTMunySk_AzaleQXwc-e1YM3q6mALusAobLTrDAP-Q7LPJCMO_2hgiPVqkFLjnU4EZuqskP6uwpUy1S37_HpA-wbVF7y2PiB5AOKuvKu2XhSOX3cYlQklVE3rZ9Ex7H6lpii5YZg627nQInNh0ClpsAu3isMAbl5wE8L04VD5n7aNzHUkw3Sf7ObXilGGaM_7O_BNS8tK-r48VBfoSpWVkRT2W7Jax6DbrO0" alt="StrideFlex Black Slip-On" class="w-full h-full object-cover" data-stitch-original-src="3d05ab2a46373db4===../../images/shoe_knit_black.jpg">
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="warning" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent text-neutral font-label text-label-sm font-medium">
+                <span data-design-text-token="label-sm">Best Seller</span>
+              </span>
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Walking &amp; Gym</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">StrideFlex Knit</h3>
+              </header>
+              <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$86.00</span>
+                <button type="button" data-add-bag="StrideFlex Knit" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                  <span data-design-text-token="body-sm">Add to Bag</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgi4jJ2ePTzyD0E_H9nEDDvepki0YZwKoh1a340cYHUGjEEqruS2ucgk1aKaq0um1Lu_wnGsvL-oIqRTNFAS-HxezCcEzHvzvz9ypoZz1xxbuemJg5u_FNVDcaLE15c-AHm0PEg8k9jGx63fzosb3H6n2KeKaGV4cc4Ict7KQZrnxVsLKAGtTwSZJS8n7x3I7B7sj4v8BJr97usljOSViay82IY2bzDATEbm0ifCZQglGQBUEbEpf6NA" alt="Riviera Tan Suede Moc" class="w-full h-full object-cover" data-stitch-original-src="3c356acaa5116b7f===../../images/shoe_loafer_tan.jpg">
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="warning" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent text-neutral font-label text-label-sm font-medium">
+                <span data-design-text-token="label-sm">Best Seller</span>
+              </span>
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Smart Casual</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Riviera Suede Moc</h3>
+              </header>
+              <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$112.00</span>
+                <button type="button" data-add-bag="Riviera Suede Moc" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                  <span data-design-text-token="body-sm">Add to Bag</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. New Arrivals -->
+      <section id="new-arrivals" class="bg-surface-dim py-10 border-t border-border-subtle">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">New Arrivals</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Just landed this week — limited initial size runs available.</p>
+            </div>
+            <a href="#latest-products" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover transition-colors" data-design-text-token="body-sm">View new drops →</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAYf8Op8o6n1FeR0xB0auoymWFT2RfdOC1FzAwEwsJb1TdmWoHupY8XxXY9L-cPkSCfF3FVbAmzC_xgwpjfp6N_dtEbiBHUxbjXvqCPHN8v7T3gLMOrKuJJouaq6ZVhaEmnO37V-Hr8WdBfaV7mIfhNrNRC8DM2BQf2arrzhLhhv_4lmAHDjyr8Vooi9SbnxI7AS5qxSQ5Yrr86cahWaretrzvUmK2XQNL3pQMbgbufEeYNqX3JjQcsE4" alt="Summit Slate Trail Shoe" class="w-full h-full object-cover" data-stitch-original-src="db1b8aea8ca9a52c===../../images/shoe_trail_slate.jpg">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">New Arrival</span>
+                </span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Outdoor Trail</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Summit Slate X2</h3>
+                </header>
+                <div class="flex items-center justify-between">
+                  <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$145.00</p>
+                  <button type="button" data-add-bag="Summit Slate X2" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdh5tayqyqDJG3zFs6ocjEdMdig-dvOBB_Q4RVTRnl2h7y2ziKJeIfPwlu8v0XM9j404jOF4DngzgvGAw-ho9sJNWTSEF7oQ-B6JtM2Owbbd49HLNcunKWuLJQFpM_jP9PlePJx4AUJYhSfiP5XGaE4Ulv-sEb-1_tqvdZ1ER9ZvnxjHxNSeckn1FODUGs3XylKWHAEIa08OV3WNYl33Q0Nx6q81mCypg74LCnayt-DUAh_IJv_Q" alt="Varsity Navy High-Top" class="w-full h-full object-cover" data-stitch-original-src="9cbb10c6b861be93===../../images/shoe_high_top.jpg">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">New Arrival</span>
+                </span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Heritage Court</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Varsity Navy Mid</h3>
+                </header>
+                <div class="flex items-center justify-between">
+                  <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$132.00</p>
+                  <button type="button" data-add-bag="Varsity Navy Mid" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSlc0nGE7w5xSiryoOssL-1NF13CUa-Hn7q3QFz8CHO6q5FovGQROjZUQng0P1hbRtYdyFGin1KKv5-XUEGh5yxUvkhTxDql70kqKzRspMpO_unvZf8ZnyevP8SlY1ofo2FkUPnsKxFIOpFsCuC5z1gcTqUVFOKDQZ9-ZQll6pO9ttQa2Bh9B87l4H_Hgx8EhVSuKCxT_SRuFefIRSuTA-AI2fUIHFJryRNKm8Q04BxnHVrmayxIyFhupg" alt="AquaFoam Sport Slide" class="w-full h-full object-cover" data-stitch-original-src="97b34e058ca85236===../../images/shoe_sandal_sport.jpg">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">New Arrival</span>
+                </span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Sport Sandals</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">AquaFoam Slide</h3>
+                </header>
+                <div class="flex items-center justify-between">
+                  <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$44.00</p>
+                  <button type="button" data-add-bag="AquaFoam Slide" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDs2UrgkmJiFjooSGFzNZ8o6CCoz7udDY-7SvgihMT2Ar-VtVpOtfORBoiRvshmKUKZYPc-FKV6rnE2y8LT12IQ-EWQMVKeZnmax0UGZ0xuh32ODxaYgXdlMU5JQPktAoQOxvSNhmzZLz057TQwdMYIQSFZlBkNffkyQ_-7v1_UEuqn8szoobX3jb6e1m9pdRLFdi8tHD1xj968SS0JuQJ8Y3UVdhw8l0Lv7kcZKrejxYmr6GnhxPMowan5Jwo0" alt="Milanese Espresso Derby" class="w-full h-full object-cover" data-stitch-original-src="a050476a910e4101===../../images/shoe_oxford_espresso.jpg">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">New Arrival</span>
+                </span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Dress Footwear</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Milanese Derby</h3>
+                </header>
+                <div class="flex items-center justify-between">
+                  <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$158.00</p>
+                  <button type="button" data-add-bag="Milanese Derby" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover">+ Add</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Special Offers -->
+      <section id="special-offers" class="max-w-7xl mx-auto px-6 py-10 border-t border-border-subtle">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Special Offers</h2>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Exclusive bundles and seasonal perks curated for Naresh Bhai shoppers.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div class="bg-primary text-on-primary rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-accent text-neutral font-label text-label-sm font-medium" data-design-text-token="label-sm">Bundle &amp; Save</span>
+              <h3 class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">Buy 2 Pairs, Get 20% Off</h3>
+              <p class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Mix any running sneakers, loafers, or recovery slides. Applied automatically in your bag.</p>
+            </div>
+            <a href="#discount-products" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-on-primary underline underline-offset-4" data-design-text-token="body-sm">Shop Bundle Eligible →</a>
+          </div>
+
+          <div class="bg-surface-container border border-border rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-neutral text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Weekend Flash</span>
+              <h3 class="font-headline text-headline-sm text-text-primary" data-design-text-token="headline-sm">Complimentary Care Kit</h3>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Free cedar shoe trees &amp; leather balm on formal footwear orders over $150.</p>
+            </div>
+            <a href="#best-selling" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-primary hover:text-primary-hover" data-design-text-token="body-sm">Explore Formals →</a>
+          </div>
+
+          <div class="bg-surface-container border border-border rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Student &amp; Club Perk</span>
+              <h3 class="font-headline text-headline-sm text-text-primary" data-design-text-token="headline-sm">Extra 15% Off Running</h3>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Verify your student or running club ID at checkout for instant savings on performance gear.</p>
+            </div>
+            <a href="#latest-products" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-primary hover:text-primary-hover" data-design-text-token="body-sm">Shop Running →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Discount Products -->
+      <section id="discount-products" class="bg-surface-dim py-10 border-t border-border-subtle">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Discount Products</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Limited-time markdowns up to 40% off across select silhouettes.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-text-primary font-medium tabular-nums" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">schedule</span>
+              Ends in 14h 22m
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfa1OSPmGqvnmZzn5SxE7ievci6qoSU0jqWxEVnlIEC3amhKLFsa92Fa-lqje-wjR8fIfbt1qFWDVEWGOtuhbzYgUNYNcl2Nk2QBqlR7MHsQXEzv5xG5_SOMARBX1dhK4yjn-bNw3pESL2U054U5edJ6W4oQLF5l-D2QTNtn2q0m3qKmmiE-wnL2d84WoMurRyOIl88k4P6RA1CzJfu9HCzSx-55JwQl1Jl65I88hPr3doT6SafIqZSac" alt="PaceLite Blue Runner" class="w-full h-full object-cover" data-stitch-original-src="2e9e7afcf4248398===../../images/shoe_runner_blue.jpg">
+                <span data-component-id="badge-discount" data-component-type="badge" data-component-variant="error" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-error text-neutral font-label text-label-sm font-medium tabular-nums">
+                  <span data-design-text-token="label-sm">30% OFF</span>
+                </span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Daily Runner</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">PaceLite Sprint</h3>
+                </header>
+                <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$84.00</span>
+                    <span class="font-body text-body-sm text-text-secondary line-through tabular-nums" data-design-text-token="body-sm">$120.00</span>
+                  </div>
+                  <button type="button" data-add-bag="PaceLite Sprint" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                    <span data-design-text-token="body-sm">Add to Bag</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgi4jJ2ePTzyD0E_H9nEDDvepki0YZwKoh1a340cYHUGjEEqruS2ucgk1aKaq0um1Lu_wnGsvL-oIqRTNFAS-HxezCcEzHvzvz9ypoZz1xxbuemJg5u_FNVDcaLE15c-AHm0PEg8k9jGx63fzosb3H6n2KeKaGV4cc4Ict7KQZrnxVsLKAGtTwSZJS8n7x3I7B7sj4v8BJr97usljOSViay82IY2bzDATEbm0ifCZQglGQBUEbEpf6NA" alt="Sienna Suede Slip-On" class="w-full h-full object-cover" data-stitch-original-src="3c356acaa5116b7f===../../images/shoe_loafer_tan.jpg">
+                <span data-component-id="badge-discount" data-component-type="badge" data-component-variant="error" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-error text-neutral font-label text-label-sm font-medium tabular-nums">
+                  <span data-design-text-token="label-sm">25% OFF</span>
+                </span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Weekend Loafer</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Sienna Driving Moc</h3>
+                </header>
+                <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$78.00</span>
+                    <span class="font-body text-body-sm text-text-secondary line-through tabular-nums" data-design-text-token="body-sm">$104.00</span>
+                  </div>
+                  <button type="button" data-add-bag="Sienna Driving Moc" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                    <span data-design-text-token="body-sm">Add to Bag</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAW0rU0tdXEVBRKPoZKwTMunySk_AzaleQXwc-e1YM3q6mALusAobLTrDAP-Q7LPJCMO_2hgiPVqkFLjnU4EZuqskP6uwpUy1S37_HpA-wbVF7y2PiB5AOKuvKu2XhSOX3cYlQklVE3rZ9Ex7H6lpii5YZg627nQInNh0ClpsAu3isMAbl5wE8L04VD5n7aNzHUkw3Sf7ObXilGGaM_7O_BNS8tK-r48VBfoSpWVkRT2W7Jax6DbrO0" alt="FlexMesh Black Trainer" class="w-full h-full object-cover" data-stitch-original-src="3d05ab2a46373db4===../../images/shoe_knit_black.jpg">
+                <span data-component-id="badge-discount" data-component-type="badge" data-component-variant="error" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-error text-neutral font-label text-label-sm font-medium tabular-nums">
+                  <span data-design-text-token="label-sm">40% OFF</span>
+                </span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Gym Trainer</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">FlexMesh Core</h3>
+                </header>
+                <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$57.00</span>
+                    <span class="font-body text-body-sm text-text-secondary line-through tabular-nums" data-design-text-token="body-sm">$95.00</span>
+                  </div>
+                  <button type="button" data-add-bag="FlexMesh Core" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                    <span data-design-text-token="body-sm">Add to Bag</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+              <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSlc0nGE7w5xSiryoOssL-1NF13CUa-Hn7q3QFz8CHO6q5FovGQROjZUQng0P1hbRtYdyFGin1KKv5-XUEGh5yxUvkhTxDql70kqKzRspMpO_unvZf8ZnyevP8SlY1ofo2FkUPnsKxFIOpFsCuC5z1gcTqUVFOKDQZ9-ZQll6pO9ttQa2Bh9B87l4H_Hgx8EhVSuKCxT_SRuFefIRSuTA-AI2fUIHFJryRNKm8Q04BxnHVrmayxIyFhupg" alt="BreezeSport Slide" class="w-full h-full object-cover" data-stitch-original-src="97b34e058ca85236===../../images/shoe_sandal_sport.jpg">
+                <span data-component-id="badge-discount" data-component-type="badge" data-component-variant="error" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-error text-neutral font-label text-label-sm font-medium tabular-nums">
+                  <span data-design-text-token="label-sm">20% OFF</span>
+                </span>
+              </div>
+              <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                <header>
+                  <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Sport Slide</p>
+                  <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">BreezeSport Recovery</h3>
+                </header>
+                <footer class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$36.00</span>
+                    <span class="font-body text-body-sm text-text-secondary line-through tabular-nums" data-design-text-token="body-sm">$45.00</span>
+                  </div>
+                  <button type="button" data-add-bag="BreezeSport Recovery" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-fast">
+                    <span data-design-text-token="body-sm">Add to Bag</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Recommended Products -->
+      <section id="recommended-products" class="max-w-7xl mx-auto px-6 py-12 border-t border-border-subtle">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Recommended Products</h2>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Tailored picks based on popular fit profiles and seasonal versatility.</p>
+          </div>
+          <a href="#top" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover transition-colors" data-design-text-token="body-sm">Back to top ↑</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyjuOdukRWx5oEYA6-fUdHHFIByM1cNc6Gkm2pNe5487L-1eKxQhCotJF8NvaSPAnKxixtKgnGxvDwBVn3WCHomamYu9ubRj10uEZESJya0GFUnYjn7ZAFiLC8Sl5_WGyPHiMyaGp8LBaUv0YGZbKfJg7DD8NzHsQBPM5dQCJynHJh0Tp8dg2bBiSjwF4VM4PmzOTXPOlJFnouo1OAvDTji1ZHbTQVbpwJQOKpHg74HOXTQK0COEcL8Rb9ZQ" alt="Heritage Court White Sneaker" class="w-full h-full object-cover" data-stitch-original-src="67d9bb2fdcf640b1===../../images/shoe_sneaker_white.jpg">
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Minimalist Court</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Heritage Court 01</h3>
+              </header>
+              <div class="flex items-center justify-between">
+                <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$105.00</p>
+                <button type="button" data-add-bag="Heritage Court 01" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover">+ Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAYf8Op8o6n1FeR0xB0auoymWFT2RfdOC1FzAwEwsJb1TdmWoHupY8XxXY9L-cPkSCfF3FVbAmzC_xgwpjfp6N_dtEbiBHUxbjXvqCPHN8v7T3gLMOrKuJJouaq6ZVhaEmnO37V-Hr8WdBfaV7mIfhNrNRC8DM2BQf2arrzhLhhv_4lmAHDjyr8Vooi9SbnxI7AS5qxSQ5Yrr86cahWaretrzvUmK2XQNL3pQMbgbufEeYNqX3JjQcsE4" alt="Alpine Ridge Trail Runner" class="w-full h-full object-cover" data-stitch-original-src="db1b8aea8ca9a52c===../../images/shoe_trail_slate.jpg">
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">All-Weather Trail</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Alpine Ridge Pro</h3>
+              </header>
+              <div class="flex items-center justify-between">
+                <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$148.00</p>
+                <button type="button" data-add-bag="Alpine Ridge Pro" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover">+ Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDs2UrgkmJiFjooSGFzNZ8o6CCoz7udDY-7SvgihMT2Ar-VtVpOtfORBoiRvshmKUKZYPc-FKV6rnE2y8LT12IQ-EWQMVKeZnmax0UGZ0xuh32ODxaYgXdlMU5JQPktAoQOxvSNhmzZLz057TQwdMYIQSFZlBkNffkyQ_-7v1_UEuqn8szoobX3jb6e1m9pdRLFdi8tHD1xj968SS0JuQJ8Y3UVdhw8l0Lv7kcZKrejxYmr6GnhxPMowan5Jwo0" alt="Savile Cap-Toe Oxford" class="w-full h-full object-cover" data-stitch-original-src="a050476a910e4101===../../images/shoe_oxford_espresso.jpg">
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Executive Formal</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Savile Cap-Toe</h3>
+              </header>
+              <div class="flex items-center justify-between">
+                <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$172.00</p>
+                <button type="button" data-add-bag="Savile Cap-Toe" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover">+ Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-fast flex flex-col h-full">
+            <div class="relative bg-surface-container aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdh5tayqyqDJG3zFs6ocjEdMdig-dvOBB_Q4RVTRnl2h7y2ziKJeIfPwlu8v0XM9j404jOF4DngzgvGAw-ho9sJNWTSEF7oQ-B6JtM2Owbbd49HLNcunKWuLJQFpM_jP9PlePJx4AUJYhSfiP5XGaE4Ulv-sEb-1_tqvdZ1ER9ZvnxjHxNSeckn1FODUGs3XylKWHAEIa08OV3WNYl33Q0Nx6q81mCypg74LCnayt-DUAh_IJv_Q" alt="Skyline Retro High" class="w-full h-full object-cover" data-stitch-original-src="9cbb10c6b861be93===../../images/shoe_high_top.jpg">
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <header>
+                <p class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Lifestyle High-Top</p>
+                <h3 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Skyline Retro High</h3>
+              </header>
+              <div class="flex items-center justify-between">
+                <p class="font-headline text-title-lg text-text-primary tabular-nums" data-design-text-token="title-lg">$135.00</p>
+                <button type="button" data-add-bag="Skyline Retro High" class="font-body text-body-sm font-medium text-primary hover:text-primary-hover">+ Add</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Marketplace Footer -->
+    <footer id="footer" class="bg-neutral text-on-primary border-t border-border">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 19.5C4 18.1193 5.11929 17 6.5 17H22.5C23.8807 17 25 18.1193 25 19.5V20.5C25 21.3284 24.3284 22 23.5 22H5.5C4.67157 22 4 21.3284 4 20.5V19.5Z" fill="#ffffff"></path>
+                <path d="M6.2 15.5L9.8 7.5C10.1 6.8 10.9 6.5 11.6 6.8L14.5 8.1C15.5 8.6 16.7 8.4 17.5 7.6L19.1 6L23.5 13.8C23.9 14.5 23.4 15.5 22.5 15.5H6.2Z" fill="#f59e0b"></path>
+              </svg>
+            </div>
+            <span class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">Naresh Bhai Footwear</span>
+          </div>
+          <p class="font-body text-body-sm text-on-primary max-w-md" data-design-text-token="body-sm">
+            Your trusted destination for performance running shoes, everyday sneakers, trail boots, and handcrafted leather formals.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-body-md font-semibold text-on-primary mb-1" data-design-text-token="body-md">Collections</h3>
+          <a href="#latest-products" class="font-body text-body-sm text-on-primary hover:text-accent transition-colors" data-design-text-token="body-sm">Latest Products</a>
+          <a href="#trending-products" class="font-body text-body-sm text-on-primary hover:text-accent transition-colors" data-design-text-token="body-sm">Trending Products</a>
+          <a href="#best-selling" class="font-body text-body-sm text-on-primary hover:text-accent transition-colors" data-design-text-token="body-sm">Best Sellers</a>
+          <a href="#new-arrivals" class="font-body text-body-sm text-on-primary hover:text-accent transition-colors" data-design-text-token="body-sm">New Arrivals</a>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-body-md font-semibold text-on-primary mb-1" data-design-text-token="body-md">Deals &amp; Care</h3>
+          <a href="#special-offers" class="font-body text-body-sm text-on-primary hover:text-accent transition-colors" data-design-text-token="body-sm">Special Offers</a>
+          <a href="#discount-products" class="font-body text-body-sm text-on-primary hover:text-accent transition-colors" data-design-text-token="body-sm">Discount Products</a>
+          <a href="#recommended-products" class="font-body text-body-sm text-on-primary hover:text-accent transition-colors" data-design-text-token="body-sm">Recommended For You</a>
+        </div>
+      </div>
+      <div class="border-t border-secondary/30 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+          <p class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">© 2026 Naresh Bhai Footwear Marketplace. All rights reserved.</p>
+          <p class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Size Guide · Shipping Policy · Privacy</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Feedback -->
+    <div id="bag-toast" hidden class="fixed bottom-6 right-6 z-40 bg-neutral text-on-primary px-4 py-3 rounded-xl shadow-xl border border-secondary/30 flex items-center gap-3">
+      <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">check_circle</span>
+      <span id="bag-toast-msg" class="font-body text-body-sm" data-design-text-token="body-sm">Added to bag</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var count = 3;
+      var bagCountEl = document.querySelector('#bag-count span');
+      var cartBtn = document.getElementById('cart-button');
+      var toast = document.getElementById('bag-toast');
+      var toastMsg = document.getElementById('bag-toast-msg');
+      var toastTimer = null;
+
+      function showToast(message) {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = message;
+        toast.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2500);
+      }
+
+      document.querySelectorAll('[data-add-bag]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          count += 1;
+          if (bagCountEl) bagCountEl.textContent = String(count);
+          if (cartBtn) cartBtn.setAttribute('aria-label', 'Shopping Bag with ' + count + ' items');
+          var name = btn.getAttribute('data-add-bag') || 'Item';
+          showToast(name + ' added to your bag');
+        });
+      });
+
+      var searchForm = document.getElementById('marketplace-search-form');
+      var searchInput = document.getElementById('search-input-01');
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = searchInput.value.trim();
+          showToast(q ? 'Showing results for "' + q + '"' : 'Enter a footwear style or brand to search');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

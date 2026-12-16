@@ -1,0 +1,6 @@
+{
+  "name": "Naresh Bhai Footwear Marketplace",
+  "description": "B2C and B2B wholesale footwear marketplace with retail & MOQ pricing, order tracking, seller dashboard, KYC verification, and admin control center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

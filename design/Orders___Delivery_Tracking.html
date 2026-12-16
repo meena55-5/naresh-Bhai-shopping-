@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders, Payment History &amp; Delivery Tracking — Naresh Bhai Footwear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="48acbdb71c5497da===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563eb',
+        'primary-hover': '#1d4ed8',
+        'on-primary': '#ffffff',
+        secondary: '#64748b',
+        neutral: '#0f172a',
+        accent: '#f59e0b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Roboto"', 'sans-serif'],
+        display: ['"Google Sans"', 'sans-serif'],
+        headline: ['"Google Sans"', 'sans-serif'],
+        title: ['"Google Sans"', 'sans-serif'],
+        body: ['"Roboto"', 'sans-serif'],
+        label: ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-dim text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-30 bg-surface border-b border-border shadow-sm">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+        <a href="../homepage/Homepage.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary text-title-lg" aria-hidden="true">local_shipping</span>
+          </div>
+          <div>
+            <span class="font-headline text-title-lg text-text-primary">Orders, Payments &amp; All-India Delivery</span>
+            <p class="font-label text-label-sm text-text-secondary">Live Courier Tracking, Reorder, Returns &amp; Refunds</p>
+          </div>
+        </a>
+        <a href="../homepage/Homepage.html" class="font-body text-body-sm text-primary font-medium">Back to Storefront</a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-8">
+
+      <!-- Active Order Tracking & Courier Integration -->
+      <section class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-4">
+          <div>
+            <span class="font-label text-label-sm text-primary font-medium">Active Shipment · Courier: Delhivery Express</span>
+            <h1 class="font-headline text-headline-sm text-text-primary tabular-nums">Order #ORD-77412 · Tracking: DLV-884129402</h1>
+            <p class="font-body text-body-sm text-text-secondary">All India Delivery to Marine Lines, Mumbai - 400001 · Shipping: FREE</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full bg-primary/10 text-primary-hover font-label text-label-sm font-medium">In Transit</span>
+            <button type="button" class="px-4 py-2 rounded-lg border border-border bg-surface-container hover:bg-surface-dim font-body text-body-sm text-text-primary">Download GST Invoice</button>
+          </div>
+        </div>
+
+        <!-- 4-Step Tracking Progress -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-surface-dim border border-primary">
+            <p class="font-label text-label-sm text-primary font-medium">1. Order Placed</p>
+            <p class="font-body text-body-sm text-text-primary font-medium">14 Dec, 10:15 AM</p>
+            <p class="font-label text-label-sm text-text-secondary">Paid via UPI (GPay)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-dim border border-primary">
+            <p class="font-label text-label-sm text-primary font-medium">2. Dispatched</p>
+            <p class="font-body text-body-sm text-text-primary font-medium">14 Dec, 06:40 PM</p>
+            <p class="font-label text-label-sm text-text-secondary">Agra Hub Manifested</p>
+          </div>
+          <div class="p-4 rounded-xl bg-primary/10 border-2 border-primary">
+            <p class="font-label text-label-sm text-primary-hover font-medium">3. In Transit</p>
+            <p class="font-body text-body-sm text-text-primary font-medium">16 Dec, 08:20 AM</p>
+            <p class="font-label text-label-sm text-text-secondary">Arrived Mumbai Sort Facility</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface border border-border">
+            <p class="font-label text-label-sm text-text-secondary">4. Delivered</p>
+            <p class="font-body text-body-sm text-text-primary font-medium">Expected 17 Dec</p>
+            <p class="font-label text-label-sm text-text-secondary">OTP Delivery Verification</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order History, Reorder, Return / Replacement / Cancellation -->
+      <section class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm">
+        <div class="px-6 py-4 border-b border-border flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-text-primary">Order History &amp; Return Management</h2>
+          <span class="font-label text-label-sm text-text-secondary">3 Recent Orders</span>
+        </div>
+        <div class="divide-y divide-border-subtle">
+          <div class="p-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDs2UrgkmJiFjooSGFzNZ8o6CCoz7udDY-7SvgihMT2Ar-VtVpOtfORBoiRvshmKUKZYPc-FKV6rnE2y8LT12IQ-EWQMVKeZnmax0UGZ0xuh32ODxaYgXdlMU5JQPktAoQOxvSNhmzZLz057TQwdMYIQSFZlBkNffkyQ_-7v1_UEuqn8szoobX3jb6e1m9pdRLFdi8tHD1xj968SS0JuQJ8Y3UVdhw8l0Lv7kcZKrejxYmr6GnhxPMowan5Jwo0" alt="Kensington Brogue" class="w-16 h-12 object-cover rounded-lg border border-border" data-stitch-original-src="a050476a910e4101===../../images/shoe_oxford_espresso.jpg">
+              <div>
+                <p class="font-title text-body-md font-semibold text-text-primary">Order #ORD-76105 · Kensington Brogue (UK 8)</p>
+                <p class="font-body text-body-sm text-text-secondary">Delivered on 04 Dec 2026 · Courier: BlueDart · Paid ₹3,299 (Credit Card)</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-success/15 text-text-primary font-label text-label-sm font-medium">Delivered</span>
+              <a href="../shopping-checkout/ShoppingCheckout.html" class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-body text-body-sm font-medium">Reorder</a>
+              <button type="button" class="px-3.5 py-1.5 rounded-lg border border-border bg-surface-container font-body text-body-sm text-text-primary">Return / Replace</button>
+            </div>
+          </div>
+
+          <div class="p-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgi4jJ2ePTzyD0E_H9nEDDvepki0YZwKoh1a340cYHUGjEEqruS2ucgk1aKaq0um1Lu_wnGsvL-oIqRTNFAS-HxezCcEzHvzvz9ypoZz1xxbuemJg5u_FNVDcaLE15c-AHm0PEg8k9jGx63fzosb3H6n2KeKaGV4cc4Ict7KQZrnxVsLKAGtTwSZJS8n7x3I7B7sj4v8BJr97usljOSViay82IY2bzDATEbm0ifCZQglGQBUEbEpf6NA" alt="Verona Suede Loafer" class="w-16 h-12 object-cover rounded-lg border border-border" data-stitch-original-src="3c356acaa5116b7f===../../images/shoe_loafer_tan.jpg">
+              <div>
+                <p class="font-title text-body-md font-semibold text-text-primary">Order #ORD-75210 · Verona Suede Loafer (UK 7)</p>
+                <p class="font-body text-body-sm text-text-secondary">Cancelled on 22 Nov 2026 · Refund ₹2,299 credited to PhonePe UPI</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-error/15 text-text-primary font-label text-label-sm font-medium">Refund Completed</span>
+              <a href="../shopping-checkout/ShoppingCheckout.html" class="px-3.5 py-1.5 rounded-lg bg-surface-container border border-border font-body text-body-sm text-text-primary">Reorder</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment History & Refund Ledger -->
+      <section class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm">
+        <div class="px-6 py-4 border-b border-border">
+          <h2 class="font-headline text-title-lg text-text-primary">Payment History &amp; Refund Management</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-dim border-b border-border">
+              <tr>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Transaction ID</th>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Date</th>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Payment Method</th>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Amount</th>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Payment Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-subtle font-body text-body-sm">
+              <tr>
+                <td class="px-6 py-3.5 tabular-nums font-medium">TXN-UPI-994120</td>
+                <td class="px-6 py-3.5 text-text-secondary tabular-nums">14 Dec 2026</td>
+                <td class="px-6 py-3.5">Google Pay (UPI)</td>
+                <td class="px-6 py-3.5 tabular-nums font-medium">₹3,738</td>
+                <td class="px-6 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success/15 text-text-primary font-label text-label-sm">Paid</span></td>
+              </tr>
+              <tr>
+                <td class="px-6 py-3.5 tabular-nums font-medium">TXN-CRD-882041</td>
+                <td class="px-6 py-3.5 text-text-secondary tabular-nums">02 Dec 2026</td>
+                <td class="px-6 py-3.5">HDFC Credit Card</td>
+                <td class="px-6 py-3.5 tabular-nums font-medium">₹3,299</td>
+                <td class="px-6 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success/15 text-text-primary font-label text-label-sm">Paid</span></td>
+              </tr>
+              <tr>
+                <td class="px-6 py-3.5 tabular-nums font-medium">REF-UPI-771092</td>
+                <td class="px-6 py-3.5 text-text-secondary tabular-nums">23 Nov 2026</td>
+                <td class="px-6 py-3.5">PhonePe (Refund)</td>
+                <td class="px-6 py-3.5 tabular-nums font-medium">₹2,299</td>
+                <td class="px-6 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary-hover font-label text-label-sm">Refunded</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

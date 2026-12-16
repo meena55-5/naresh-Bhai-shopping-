@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Footwear SKU listed in the marketplace with retail and wholesale MOQ pricing.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Za-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "brand": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "manufacturer": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "retailPrice": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "moq": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "description": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "imageKey": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "section": {
+          "type": "string",
+          "enum": ["latest", "trending", "bestselling", "newarrival", "discount", "recommended"]
+        },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "category", "retailPrice", "wholesalePrice", "moq", "stockQty", "sellerUid", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer retail or B2B wholesale order with courier tracking and payment status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Za-z0-9\\-#]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "buyerPhone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "shippingAddress": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "pinCode": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "orderMode": { "type": "string", "enum": ["retail", "wholesale"] },
+        "itemSummary": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "totalPairs": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "paymentStatus": { "type": "string", "enum": ["Paid", "Pending COD", "Refunded"] },
+        "orderStatus": { "type": "string", "enum": ["Order Placed", "Dispatched", "In Transit", "Delivered", "Return Requested", "Cancelled"] },
+        "courierName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "trackingNumber": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "buyerName", "orderMode", "itemSummary", "totalPairs", "totalAmount", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "BusinessApplication": {
+      "title": "BusinessApplication",
+      "description": "B2B seller registration and KYC verification application.",
+      "type": "object",
+      "properties": {
+        "applicationCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountType": { "type": "string", "enum": ["Manufacturer", "Wholesaler", "Distributor", "Retailer"] },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "mobile": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "gstin": { "type": "string", "minLength": 5, "maxLength": 20 },
+        "pan": { "type": "string", "minLength": 5, "maxLength": 20 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "bankAccount": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "ifsc": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "partyToPartyEnabled": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Pending Review", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationCode", "ownerUid", "accountType", "businessName", "ownerName", "mobile", "email", "gstin", "pan", "address", "bankAccount", "ifsc", "partyToPartyEnabled", "status", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer complaint, seller enquiry, or business partnership ticket.",
+      "type": "object",
+      "properties": {
+        "ticketCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ticketType": { "type": "string", "enum": ["Customer Complaint", "Seller Enquiry", "Business Partnership"] },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contactInfo": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "details": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["Open", "In Review", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketCode", "userId", "ticketType", "senderName", "contactInfo", "category", "details", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public footwear catalog items with seller ownership for updates."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private buyer orders and delivery tracking records."
+    },
+    "/businessApplications/{appId}": {
+      "schema": { "$ref": "#/entities/BusinessApplication" },
+      "description": "Private B2B registration and KYC verification records."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support complaints, seller enquiries, and partnership requests."
+    }
+  }
+}

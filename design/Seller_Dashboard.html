@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard &amp; Wholesale Portal — Naresh Bhai Footwear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="48acbdb71c5497da===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563eb',
+        'primary-hover': '#1d4ed8',
+        'on-primary': '#ffffff',
+        secondary: '#64748b',
+        neutral: '#0f172a',
+        accent: '#f59e0b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Roboto"', 'sans-serif'],
+        display: ['"Google Sans"', 'sans-serif'],
+        headline: ['"Google Sans"', 'sans-serif'],
+        title: ['"Google Sans"', 'sans-serif'],
+        body: ['"Roboto"', 'sans-serif'],
+        label: ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-dim text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border shadow-sm">
+      <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary text-title-lg" aria-hidden="true">store</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-title-lg text-text-primary leading-tight" data-design-text-token="title-lg">Seller &amp; Wholesale Dashboard</h1>
+            <p class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Apex Footwear Industries · Verified Manufacturer Account</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-neutral font-label text-label-sm font-medium" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+            2 Low Stock Alerts
+          </span>
+          <a href="../business-registration/BusinessRegistration.html" class="font-body text-body-sm text-text-secondary hover:text-primary px-3 py-1.5" data-design-text-token="body-sm">Switch Business Account</a>
+          <a href="../homepage/Homepage.html" class="inline-flex items-center gap-1.5 bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-body-sm font-medium px-4 py-2 rounded-lg" data-design-text-token="body-sm">View Storefront</a>
+        </div>
+      </div>
+
+      <!-- Portal Tabs -->
+      <nav aria-label="Seller Portal Sections" class="border-t border-border-subtle bg-surface">
+        <div class="max-w-7xl mx-auto px-6 flex items-center gap-6 overflow-x-auto">
+          <button type="button" data-tab="overview" class="seller-tab py-3 border-b-2 border-primary text-primary font-body text-body-sm font-medium whitespace-nowrap">Sales Reports &amp; Overview</button>
+          <button type="button" data-tab="upload" class="seller-tab py-3 border-b-2 border-transparent text-text-secondary hover:text-text-primary font-body text-body-sm whitespace-nowrap">Seller Product Upload</button>
+          <button type="button" data-tab="bulk" class="seller-tab py-3 border-b-2 border-transparent text-text-secondary hover:text-text-primary font-body text-body-sm whitespace-nowrap">Party-to-Party Bulk Orders</button>
+          <button type="button" data-tab="payouts" class="seller-tab py-3 border-b-2 border-transparent text-text-secondary hover:text-text-primary font-body text-body-sm whitespace-nowrap">Commission &amp; Payout Records</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-8">
+
+      <!-- KPI Summary Row -->
+      <section aria-label="Seller Key Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col gap-1 shadow-sm">
+          <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Total Wholesale &amp; Retail Sales</span>
+          <span class="font-headline text-headline-md text-text-primary tabular-nums" data-design-text-token="headline-md">₹14,82,500</span>
+          <span class="font-label text-label-sm text-primary-hover font-medium" data-design-text-token="label-sm">+18.4% vs last month</span>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col gap-1 shadow-sm">
+          <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Active Party-to-Party Bulk Orders</span>
+          <span class="font-headline text-headline-md text-text-primary tabular-nums" data-design-text-token="headline-md">34 Orders</span>
+          <span class="font-label text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">1,420 pairs queued for dispatch</span>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col gap-1 shadow-sm">
+          <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Platform Seller Commission (5%)</span>
+          <span class="font-headline text-headline-md text-text-primary tabular-nums" data-design-text-token="headline-md">₹74,125</span>
+          <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Auto-deducted per settled invoice</span>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col gap-1 shadow-sm">
+          <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Net Seller Payouts Settled</span>
+          <span class="font-headline text-headline-md text-text-primary tabular-nums" data-design-text-token="headline-md">₹12,90,400</span>
+          <span class="font-label text-label-sm text-primary font-medium tabular-nums" data-design-text-token="label-sm">₹1,17,975 next payout Fri</span>
+        </div>
+      </section>
+
+      <!-- TAB 1: Overview & Seller Sales Reports -->
+      <section id="panel-overview" class="seller-panel flex flex-col gap-6">
+        <div class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm">
+          <div class="px-6 py-4 border-b border-border flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-title-lg text-text-primary" data-design-text-token="title-lg">Seller Sales Reports (Retail vs Wholesale)</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">SKU performance across retail units, bulk MOQ cartons, and net margin.</p>
+            </div>
+            <button type="button" class="inline-flex items-center gap-1.5 bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-body-sm font-medium px-4 py-2 rounded-lg">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+              <span>Export CSV Report</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-dim border-b border-border">
+                <tr>
+                  <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Product</th>
+                  <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Retail Price</th>
+                  <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Wholesale Price (MOQ)</th>
+                  <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Pairs Sold</th>
+                  <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Stock Status</th>
+                  <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Gross Revenue</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr class="hover:bg-surface-dim">
+                  <td class="px-6 py-4 flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfa1OSPmGqvnmZzn5SxE7ievci6qoSU0jqWxEVnlIEC3amhKLFsa92Fa-lqje-wjR8fIfbt1qFWDVEWGOtuhbzYgUNYNcl2Nk2QBqlR7MHsQXEzv5xG5_SOMARBX1dhK4yjn-bNw3pESL2U054U5edJ6W4oQLF5l-D2QTNtn2q0m3qKmmiE-wnL2d84WoMurRyOIl88k4P6RA1CzJfu9HCzSx-55JwQl1Jl65I88hPr3doT6SafIqZSac" alt="AeroPulse Cobalt" class="w-12 h-9 object-cover rounded border border-border" data-stitch-original-src="2e9e7afcf4248398===../../images/shoe_runner_blue.jpg">
+                    <div>
+                      <p class="font-body text-body-sm font-medium text-text-primary">AeroPulse Cobalt</p>
+                      <p class="font-label text-label-sm text-text-secondary">SKU: NB-RUN-104</p>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 font-body text-body-sm text-text-primary tabular-nums">₹2,499</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-primary font-medium tabular-nums">₹1,650 (MOQ 12)</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-text-primary tabular-nums">480 pairs</td>
+                  <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-success/15 text-text-primary font-label text-label-sm">340 in stock</span></td>
+                  <td class="px-6 py-4 font-body text-body-sm font-medium text-text-primary tabular-nums">₹8,12,400</td>
+                </tr>
+                <tr class="hover:bg-surface-dim">
+                  <td class="px-6 py-4 flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDs2UrgkmJiFjooSGFzNZ8o6CCoz7udDY-7SvgihMT2Ar-VtVpOtfORBoiRvshmKUKZYPc-FKV6rnE2y8LT12IQ-EWQMVKeZnmax0UGZ0xuh32ODxaYgXdlMU5JQPktAoQOxvSNhmzZLz057TQwdMYIQSFZlBkNffkyQ_-7v1_UEuqn8szoobX3jb6e1m9pdRLFdi8tHD1xj968SS0JuQJ8Y3UVdhw8l0Lv7kcZKrejxYmr6GnhxPMowan5Jwo0" alt="Kensington Brogue" class="w-12 h-9 object-cover rounded border border-border" data-stitch-original-src="a050476a910e4101===../../images/shoe_oxford_espresso.jpg">
+                    <div>
+                      <p class="font-body text-body-sm font-medium text-text-primary">Kensington Brogue</p>
+                      <p class="font-label text-label-sm text-text-secondary">SKU: NB-FRM-209</p>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 font-body text-body-sm text-text-primary tabular-nums">₹3,299</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-primary font-medium tabular-nums">₹2,150 (MOQ 10)</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-text-primary tabular-nums">210 pairs</td>
+                  <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-accent text-neutral font-label text-label-sm font-medium">Low Stock (14)</span></td>
+                  <td class="px-6 py-4 font-body text-body-sm font-medium text-text-primary tabular-nums">₹4,68,500</td>
+                </tr>
+                <tr class="hover:bg-surface-dim">
+                  <td class="px-6 py-4 flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyjuOdukRWx5oEYA6-fUdHHFIByM1cNc6Gkm2pNe5487L-1eKxQhCotJF8NvaSPAnKxixtKgnGxvDwBVn3WCHomamYu9ubRj10uEZESJya0GFUnYjn7ZAFiLC8Sl5_WGyPHiMyaGp8LBaUv0YGZbKfJg7DD8NzHsQBPM5dQCJynHJh0Tp8dg2bBiSjwF4VM4PmzOTXPOlJFnouo1OAvDTji1ZHbTQVbpwJQOKpHg74HOXTQK0COEcL8Rb9ZQ" alt="CourtClassic Low" class="w-12 h-9 object-cover rounded border border-border" data-stitch-original-src="67d9bb2fdcf640b1===../../images/shoe_sneaker_white.jpg">
+                    <div>
+                      <p class="font-body text-body-sm font-medium text-text-primary">CourtClassic Low</p>
+                      <p class="font-label text-label-sm text-text-secondary">SKU: NB-SNK-088</p>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 font-body text-body-sm text-text-primary tabular-nums">₹1,899</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-primary font-medium tabular-nums">₹1,180 (MOQ 24)</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-text-primary tabular-nums">165 pairs</td>
+                  <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-success/15 text-text-primary font-label text-label-sm">520 in stock</span></td>
+                  <td class="px-6 py-4 font-body text-body-sm font-medium text-text-primary tabular-nums">₹2,01,600</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Seller Product Upload -->
+      <section id="panel-upload" class="seller-panel hidden bg-surface border border-border rounded-xl p-6 md:p-8 shadow-sm">
+        <h2 class="font-headline text-headline-sm text-text-primary mb-1" data-design-text-token="headline-sm">Seller Product Upload</h2>
+        <p class="font-body text-body-sm text-text-secondary mb-6" data-design-text-token="body-sm">Publish footwear with separate Retail Price, Wholesale Price, and Minimum Order Quantity (MOQ).</p>
+        <form id="product-upload-form" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="md:col-span-2 flex flex-col gap-1.5">
+            <label class="font-label text-label-sm text-text-primary font-medium">Product Name</label>
+            <input type="text" required placeholder="e.g., StridePro Safety Steel-Toe Boot" class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-sm text-text-primary font-medium">Category</label>
+            <select class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm">
+              <option>Safety Shoes</option>
+              <option>Sports Shoes</option>
+              <option>Sneakers</option>
+              <option>Formal Shoes</option>
+              <option>School Shoes</option>
+              <option>Sandals &amp; Slippers</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-sm text-text-primary font-medium">Retail Price (MRP ₹)</label>
+            <input type="number" required placeholder="2499" class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-sm text-text-primary font-medium">Wholesale Price (₹ / pair)</label>
+            <input type="number" required placeholder="1550" class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label text-label-sm text-text-primary font-medium">Minimum Order Quantity (MOQ)</label>
+            <input type="number" required placeholder="12" class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm tabular-nums">
+          </div>
+          <div class="md:col-span-3 flex items-center justify-end gap-4 pt-2">
+            <span id="upload-msg" class="hidden font-body text-body-sm text-success font-medium">Product queued for marketplace listing!</span>
+            <button type="submit" class="bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-6 py-2.5 rounded-lg">Publish Product</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 3: Party-to-Party Bulk Orders -->
+      <section id="panel-bulk" class="seller-panel hidden bg-surface border border-border rounded-xl overflow-hidden shadow-sm">
+        <div class="px-6 py-4 border-b border-border">
+          <h2 class="font-headline text-title-lg text-text-primary">Party-to-Party Bulk Orders</h2>
+          <p class="font-body text-body-sm text-text-secondary">Direct wholesale purchase orders from verified distributors and retailers.</p>
+        </div>
+        <div class="divide-y divide-border-subtle">
+          <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="font-title text-body-md font-semibold text-text-primary">PO #B2B-9042 · Metro Shoe Mart (Retailer, Pune)</p>
+              <p class="font-body text-body-sm text-text-secondary">48 pairs × AeroPulse Cobalt (MOQ Tier 2: ₹1,580/pair) · GSTIN: 27AADCM4412L1Z2</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-headline text-title-lg text-text-primary tabular-nums">₹75,840</span>
+              <span class="px-3 py-1 rounded-full bg-primary/10 text-primary font-label text-label-sm font-medium">Ready for Dispatch</span>
+            </div>
+          </div>
+          <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="font-title text-body-md font-semibold text-text-primary">PO #B2B-9039 · Bharat Footwear Distributors (Distributor, Delhi)</p>
+              <p class="font-body text-body-sm text-text-secondary">120 pairs × Kensington Brogue (MOQ Tier 3: ₹2,020/pair) · GSTIN: 07AABCB8821K1Z9</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-headline text-title-lg text-text-primary tabular-nums">₹2,42,400</span>
+              <span class="px-3 py-1 rounded-full bg-accent text-neutral font-label text-label-sm font-medium">Awaiting Approval</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Commission & Payout Records -->
+      <section id="panel-payouts" class="seller-panel hidden bg-surface border border-border rounded-xl overflow-hidden shadow-sm">
+        <div class="px-6 py-4 border-b border-border">
+          <h2 class="font-headline text-title-lg text-text-primary">Seller Commission &amp; Payout Records</h2>
+          <p class="font-body text-body-sm text-text-secondary">Automated bank settlements after 5% marketplace commission and TDS.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-dim border-b border-border">
+              <tr>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Payout ID</th>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Settlement Date</th>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Gross Sales</th>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Commission (5%)</th>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Net Payout</th>
+                <th class="px-6 py-3 font-label text-label-sm text-text-secondary">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-subtle">
+              <tr>
+                <td class="px-6 py-4 font-body text-body-sm font-medium text-text-primary tabular-nums">PAY-2026-884</td>
+                <td class="px-6 py-4 font-body text-body-sm text-text-secondary tabular-nums">12 Dec 2026</td>
+                <td class="px-6 py-4 font-body text-body-sm text-text-primary tabular-nums">₹4,20,000</td>
+                <td class="px-6 py-4 font-body text-body-sm text-text-secondary tabular-nums">₹21,000</td>
+                <td class="px-6 py-4 font-body text-body-sm font-medium text-text-primary tabular-nums">₹3,99,000</td>
+                <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-success/15 text-text-primary font-label text-label-sm">Settled (UTR 982144)</span></td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 font-body text-body-sm font-medium text-text-primary tabular-nums">PAY-2026-871</td>
+                <td class="px-6 py-4 font-body text-body-sm text-text-secondary tabular-nums">05 Dec 2026</td>
+                <td class="px-6 py-4 font-body text-body-sm text-text-primary tabular-nums">₹3,60,000</td>
+                <td class="px-6 py-4 font-body text-body-sm text-text-secondary tabular-nums">₹18,000</td>
+                <td class="px-6 py-4 font-body text-body-sm font-medium text-text-primary tabular-nums">₹3,42,000</td>
+                <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-success/15 text-text-primary font-label text-label-sm">Settled (UTR 981032)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.seller-tab');
+      var panels = document.querySelectorAll('.seller-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            t.classList.remove('border-primary', 'text-primary', 'font-medium');
+            t.classList.add('border-transparent', 'text-text-secondary');
+          });
+          tab.classList.remove('border-transparent', 'text-text-secondary');
+          tab.classList.add('border-primary', 'text-primary', 'font-medium');
+          panels.forEach(function (p) {
+            if (p.id === 'panel-' + target) {
+              p.classList.remove('hidden');
+            } else {
+              p.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      var uploadForm = document.getElementById('product-upload-form');
+      var uploadMsg = document.getElementById('upload-msg');
+      if (uploadForm && uploadMsg) {
+        uploadForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          uploadMsg.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

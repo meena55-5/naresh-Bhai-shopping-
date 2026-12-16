@@ -1,0 +1,264 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'nareshboy341@gmail.com'
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+        'sku', 'name', 'category', 'brand', 'manufacturer',
+        'retailPrice', 'wholesalePrice', 'moq', 'stockQty',
+        'description', 'imageKey', 'section', 'sellerUid',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'sku', 'name', 'category', 'brand', 'manufacturer',
+        'retailPrice', 'originalPrice', 'wholesalePrice', 'moq', 'stockQty',
+        'rating', 'reviewCount', 'description', 'imageKey', 'section', 'sellerUid',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.sku is string && data.sku.size() >= 2 && data.sku.size() <= 40 && data.sku.matches('^[A-Za-z0-9\\-]+$') &&
+      data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+      data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+      data.brand is string && data.brand.size() >= 2 && data.brand.size() <= 80 &&
+      data.manufacturer is string && data.manufacturer.size() >= 2 && data.manufacturer.size() <= 120 &&
+      data.retailPrice is number && data.retailPrice > 0 && data.retailPrice <= 500000 &&
+      (!('originalPrice' in data) || (data.originalPrice is number && data.originalPrice >= 0 && data.originalPrice <= 500000)) &&
+      data.wholesalePrice is number && data.wholesalePrice > 0 && data.wholesalePrice <= 500000 &&
+      data.moq is number && data.moq >= 1 && data.moq <= 10000 &&
+      data.stockQty is number && data.stockQty >= 0 && data.stockQty <= 1000000 &&
+      (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5)) &&
+      (!('reviewCount' in data) || (data.reviewCount is number && data.reviewCount >= 0 && data.reviewCount <= 1000000)) &&
+      data.description is string && data.description.size() >= 4 && data.description.size() <= 1000 &&
+      data.imageKey is string && data.imageKey.size() >= 2 && data.imageKey.size() <= 60 &&
+      data.section in ['latest', 'trending', 'bestselling', 'newarrival', 'discount', 'recommended'] &&
+      data.sellerUid is string && isValidId(data.sellerUid) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderNumber', 'userId', 'buyerName', 'buyerPhone', 'shippingAddress', 'pinCode',
+        'orderMode', 'itemSummary', 'totalPairs', 'totalAmount',
+        'paymentMethod', 'paymentStatus', 'orderStatus', 'courierName', 'trackingNumber',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'orderNumber', 'userId', 'buyerName', 'buyerPhone', 'shippingAddress', 'pinCode',
+        'orderMode', 'itemSummary', 'totalPairs', 'totalAmount',
+        'paymentMethod', 'paymentStatus', 'orderStatus', 'courierName', 'trackingNumber',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 32 && data.orderNumber.matches('^[A-Za-z0-9\\-#]+$') &&
+      data.userId is string && isValidId(data.userId) &&
+      data.buyerName is string && data.buyerName.size() >= 2 && data.buyerName.size() <= 100 &&
+      data.buyerPhone is string && data.buyerPhone.size() >= 6 && data.buyerPhone.size() <= 24 &&
+      data.shippingAddress is string && data.shippingAddress.size() >= 5 && data.shippingAddress.size() <= 300 &&
+      data.pinCode is string && data.pinCode.size() >= 4 && data.pinCode.size() <= 12 &&
+      data.orderMode in ['retail', 'wholesale'] &&
+      data.itemSummary is string && data.itemSummary.size() >= 2 && data.itemSummary.size() <= 300 &&
+      data.totalPairs is number && data.totalPairs >= 1 && data.totalPairs <= 100000 &&
+      data.totalAmount is number && data.totalAmount > 0 && data.totalAmount <= 50000000 &&
+      data.paymentMethod is string && data.paymentMethod.size() >= 2 && data.paymentMethod.size() <= 60 &&
+      data.paymentStatus in ['Paid', 'Pending COD', 'Refunded'] &&
+      data.orderStatus in ['Order Placed', 'Dispatched', 'In Transit', 'Delivered', 'Return Requested', 'Cancelled'] &&
+      data.courierName is string && data.courierName.size() >= 2 && data.courierName.size() <= 60 &&
+      data.trackingNumber is string && data.trackingNumber.size() >= 2 && data.trackingNumber.size() <= 60 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidBusinessApp(data) {
+      return data.keys().hasAll([
+        'applicationCode', 'ownerUid', 'accountType', 'businessName', 'ownerName',
+        'mobile', 'email', 'gstin', 'pan', 'address', 'bankAccount', 'ifsc',
+        'partyToPartyEnabled', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'applicationCode', 'ownerUid', 'accountType', 'businessName', 'ownerName',
+        'mobile', 'email', 'gstin', 'pan', 'address', 'bankAccount', 'ifsc',
+        'partyToPartyEnabled', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.applicationCode is string && data.applicationCode.size() >= 4 && data.applicationCode.size() <= 32 &&
+      data.ownerUid is string && isValidId(data.ownerUid) &&
+      data.accountType in ['Manufacturer', 'Wholesaler', 'Distributor', 'Retailer'] &&
+      data.businessName is string && data.businessName.size() >= 2 && data.businessName.size() <= 140 &&
+      data.ownerName is string && data.ownerName.size() >= 2 && data.ownerName.size() <= 100 &&
+      data.mobile is string && data.mobile.size() >= 6 && data.mobile.size() <= 24 &&
+      data.email is string && data.email.size() >= 5 && data.email.size() <= 140 &&
+      data.gstin is string && data.gstin.size() >= 5 && data.gstin.size() <= 20 &&
+      data.pan is string && data.pan.size() >= 5 && data.pan.size() <= 20 &&
+      data.address is string && data.address.size() >= 5 && data.address.size() <= 300 &&
+      data.bankAccount is string && data.bankAccount.size() >= 4 && data.bankAccount.size() <= 40 &&
+      data.ifsc is string && data.ifsc.size() >= 4 && data.ifsc.size() <= 20 &&
+      data.partyToPartyEnabled is bool &&
+      data.status in ['Pending Review', 'Approved', 'Rejected'] &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSupportTicket(data) {
+      return data.keys().hasAll([
+        'ticketCode', 'userId', 'ticketType', 'senderName', 'contactInfo',
+        'category', 'details', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ticketCode', 'userId', 'ticketType', 'senderName', 'contactInfo',
+        'category', 'details', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.ticketCode is string && data.ticketCode.size() >= 4 && data.ticketCode.size() <= 32 &&
+      data.userId is string && isValidId(data.userId) &&
+      data.ticketType in ['Customer Complaint', 'Seller Enquiry', 'Business Partnership'] &&
+      data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 120 &&
+      data.contactInfo is string && data.contactInfo.size() >= 2 && data.contactInfo.size() <= 120 &&
+      data.category is string && data.category.size() >= 2 && data.category.size() <= 120 &&
+      data.details is string && data.details.size() >= 4 && data.details.size() <= 1200 &&
+      data.status in ['Open', 'In Review', 'Resolved'] &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Connection probe
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admins registry
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list, write: if false;
+    }
+
+    // Public Footwear Catalog
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isVerifiedUser() &&
+        isValidId(productId) &&
+        isValidProduct(incoming()) &&
+        (incoming().sellerUid == request.auth.uid || isAdmin()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(productId) &&
+        isValidProduct(incoming()) &&
+        incoming().sellerUid == existing().sellerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (existing().sellerUid == request.auth.uid &&
+           incoming().diff(existing()).affectedKeys().hasOnly([
+             'name', 'retailPrice', 'originalPrice', 'wholesalePrice',
+             'moq', 'stockQty', 'description', 'updatedAt'
+           ]))
+        );
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    // Customer Orders (Strict PII Isolation)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().orderStatus == 'Order Placed' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (existing().userId == request.auth.uid &&
+           existing().orderStatus in ['Order Placed', 'Delivered'] &&
+           incoming().orderStatus in ['Cancelled', 'Return Requested'] &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['orderStatus', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    // Business Registration & Seller KYC Applications (Strict PII Isolation)
+    match /businessApplications/{appId} {
+      allow get: if isValidId(appId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(appId) &&
+        isValidBusinessApp(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'Pending Review' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(appId) &&
+        isValidBusinessApp(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Support Tickets & Enquiries (Strict PII Isolation)
+    match /supportTickets/{ticketId} {
+      allow get: if isValidId(ticketId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(ticketId) &&
+        isValidSupportTicket(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'Open' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(ticketId) &&
+        isValidSupportTicket(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if false;
+    }
+  }
+}

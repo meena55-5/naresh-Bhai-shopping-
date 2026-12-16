@@ -1,0 +1,116 @@
+import React from 'react';
+import { useMarketplace } from '../context/MarketplaceContext';
+import { BrandLogoMark } from './MarketplaceHeader';
+
+export const MarketplaceFooter: React.FC = () => {
+  const { navigate } = useMarketplace();
+
+  return (
+    <footer id="footer" className="bg-neutral text-on-primary border-t border-border mt-auto">
+      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="md:col-span-2 flex flex-col gap-3">
+          <div className="flex items-center gap-3">
+            <BrandLogoMark size="sm" />
+            <span className="font-headline text-title-lg text-on-primary">
+              Naresh Bhai Footwear
+            </span>
+          </div>
+          <p className="font-body text-body-sm text-on-primary/85 max-w-md">
+            Your trusted destination for performance running shoes, everyday sneakers, trail boots,
+            handcrafted leather formals, and factory-direct B2B wholesale trade across India.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <h3 className="font-title text-body-md font-semibold text-on-primary mb-1">
+            Business &amp; Growth
+          </h3>
+          <button
+            type="button"
+            onClick={() => navigate('register')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Business Registration (B2B)
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('seller')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Seller &amp; Wholesale Portal
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('verification')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Seller KYC Verification
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('admin')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Admin Control Center
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('marketing')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Referrals, Affiliates &amp; PWA
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <h3 className="font-title text-body-md font-semibold text-on-primary mb-1">
+            Orders &amp; Support
+          </h3>
+          <button
+            type="button"
+            onClick={() => navigate('orders')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Orders &amp; Delivery Tracking
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('contact')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Contact Us &amp; Offices
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('support')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Customer Support &amp; FAQs
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('checkout')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Shopping Bag &amp; Checkout
+          </button>
+        </div>
+      </div>
+
+      <div className="border-t border-secondary/30 py-4 px-6">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+          <p className="font-label text-label-sm text-on-primary/80">
+            © 2026 Naresh Bhai Footwear Marketplace. All rights reserved.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate('support')}
+            className="font-label text-label-sm text-on-primary/80 hover:text-accent transition-colors"
+          >
+            Return Policy · Privacy Policy · Terms &amp; Conditions
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+};

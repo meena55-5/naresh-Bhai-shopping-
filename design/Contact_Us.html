@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Naresh Bhai Footwear Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="48acbdb71c5497da===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563eb',
+        'primary-hover': '#1d4ed8',
+        'on-primary': '#ffffff',
+        secondary: '#64748b',
+        neutral: '#0f172a',
+        accent: '#f59e0b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Roboto"', 'sans-serif'],
+        display: ['"Google Sans"', 'sans-serif'],
+        headline: ['"Google Sans"', 'sans-serif'],
+        title: ['"Google Sans"', 'sans-serif'],
+        body: ['"Roboto"', 'sans-serif'],
+        label: ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border shadow-sm">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+        <a href="../homepage/Homepage.html" class="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 19.5C4 18.1193 5.11929 17 6.5 17H22.5C23.8807 17 25 18.1193 25 19.5V20.5C25 21.3284 24.3284 22 23.5 22H5.5C4.67157 22 4 21.3284 4 20.5V19.5Z" fill="#ffffff"></path>
+              <path d="M6.2 15.5L9.8 7.5C10.1 6.8 10.9 6.5 11.6 6.8L14.5 8.1C15.5 8.6 16.7 8.4 17.5 7.6L19.1 6L23.5 13.8C23.9 14.5 23.4 15.5 22.5 15.5H6.2Z" fill="#f59e0b"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-text-primary leading-tight" data-design-text-token="title-lg">Naresh Bhai</span>
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Contact &amp; Enquiries</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-4">
+          <a href="../support-help/SupportHelp.html" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors" data-design-text-token="body-sm">Help Centre &amp; FAQs</a>
+          <a href="../homepage/Homepage.html" class="font-body text-body-sm text-primary hover:text-primary-hover font-medium" data-design-text-token="body-sm">Back to Storefront</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-10 flex flex-col gap-10">
+
+      <!-- Company Profile & Direct Contact Channels -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Company Profile -->
+        <div class="lg:col-span-5 bg-neutral text-on-primary rounded-xl p-8 flex flex-col justify-between gap-6 shadow-sm">
+          <div class="flex flex-col gap-3">
+            <span class="inline-flex w-fit px-3 py-1 rounded-full bg-accent text-neutral font-label text-label-sm font-medium" data-design-text-token="label-sm">Company Profile</span>
+            <h1 class="font-headline text-headline-md text-on-primary" data-design-text-token="headline-md">Naresh Bhai Footwear Marketplace</h1>
+            <p class="font-body text-body-sm text-on-primary text-pretty" data-design-text-token="body-sm">
+              Connecting India’s leading footwear manufacturers, wholesalers, distributors, and retail shoppers since 1998. Operating from Agra’s footwear manufacturing hub and Mumbai’s commercial headquarters with 24,000+ deliverable PIN codes.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-4 border-t border-secondary/30 pt-5 font-body text-body-sm">
+            <div>
+              <p class="font-label text-label-sm text-accent">Registered GSTIN</p>
+              <p class="font-medium text-on-primary tabular-nums mt-0.5">27AABCN4482K1Z4</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-accent">Business Hours</p>
+              <p class="font-medium text-on-primary mt-0.5">Mon–Sat, 9 AM – 8 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Contact Cards (WhatsApp, Direct Calling, Email Support) -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+            <div class="flex flex-col gap-2">
+              <span class="w-11 h-11 rounded-xl bg-success/15 text-text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+              </span>
+              <h2 class="font-title text-title-lg text-text-primary mt-1" data-design-text-token="title-lg">WhatsApp Contact</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Quick order help, catalog PDFs, and bulk MOQ quotes.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <p class="font-body text-body-sm font-medium text-text-primary tabular-nums">+91 98765 00112</p>
+              <a href="#enquiry-forms" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium transition-colors">Chat on WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+            <div class="flex flex-col gap-2">
+              <span class="w-11 h-11 rounded-xl bg-primary/10 text-primary-hover flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+              </span>
+              <h2 class="font-title text-title-lg text-text-primary mt-1" data-design-text-token="title-lg">Direct Calling</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Speak with our retail care or B2B trade desk directly.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <p class="font-body text-body-sm font-medium text-text-primary tabular-nums">1800-202-4488</p>
+              <a href="tel:+9118002024488" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-dim border border-border text-text-primary font-body text-body-sm font-medium transition-colors">Call Support Desk</a>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+            <div class="flex flex-col gap-2">
+              <span class="w-11 h-11 rounded-xl bg-primary/10 text-primary-hover flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+              </span>
+              <h2 class="font-title text-title-lg text-text-primary mt-1" data-design-text-token="title-lg">Email Support</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">For GST invoices, seller KYC, and formal complaints.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <p class="font-body text-body-sm font-medium text-text-primary break-all">care@nareshbhaifootwear.in</p>
+              <a href="#enquiry-forms" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-dim border border-border text-text-primary font-body text-body-sm font-medium transition-colors">Send Email Ticket</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Enquiry Forms (Customer Complaint, Seller Enquiry, Business Partnership) + Support Ticket & Admin Notification -->
+      <section id="enquiry-forms" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-surface border border-border rounded-xl p-6 md:p-8 shadow-sm flex flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-sm text-text-primary" data-design-text-token="headline-sm">Submit an Enquiry or Complaint</h2>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Select a form below to generate a Support Ticket Number and notify our Admin team instantly.</p>
+          </div>
+
+          <!-- Form Switcher Tabs -->
+          <div class="flex flex-wrap gap-2 border-b border-border pb-4" role="tablist" aria-label="Enquiry Form Types">
+            <button type="button" data-form-tab="complaint" class="enquiry-tab px-4 py-2 rounded-lg bg-primary text-on-primary font-body text-body-sm font-medium">Customer Complaint Form</button>
+            <button type="button" data-form-tab="seller" class="enquiry-tab px-4 py-2 rounded-lg bg-surface-container text-text-primary hover:bg-surface-dim border border-border font-body text-body-sm font-medium">Seller Enquiry Form</button>
+            <button type="button" data-form-tab="partnership" class="enquiry-tab px-4 py-2 rounded-lg bg-surface-container text-text-primary hover:bg-surface-dim border border-border font-body text-body-sm font-medium">Business Partnership Form</button>
+          </div>
+
+          <!-- 1. Customer Complaint Form -->
+          <form id="form-complaint" class="enquiry-form flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-sm text-text-primary font-medium">Customer Name</label>
+                <input type="text" required placeholder="e.g., Rohan Verma" class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-sm text-text-primary font-medium">Order ID &amp; Mobile</label>
+                <input type="text" required placeholder="ORD-77412 / +91 98..." class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm tabular-nums">
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-label text-label-sm text-text-primary font-medium">Complaint Category</label>
+              <select class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm">
+                <option>Delivery Delay / Courier Issue</option>
+                <option>Wrong Size or Colour Received</option>
+                <option>Refund / Payment Settlement Issue</option>
+                <option>Product Quality Concern</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-label text-label-sm text-text-primary font-medium">Complaint Details</label>
+              <textarea rows="3" required placeholder="Share details so our support team can resolve it within 24 hours..." class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm"></textarea>
+            </div>
+            <button type="submit" class="w-fit bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-6 py-2.5 rounded-lg">Register Complaint &amp; Get Ticket</button>
+          </form>
+
+          <!-- 2. Seller Enquiry Form -->
+          <form id="form-seller" class="enquiry-form hidden flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-sm text-text-primary font-medium">Shop / Factory Name</label>
+                <input type="text" required placeholder="e.g., Bharat Footwear House" class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-sm text-text-primary font-medium">Business Role</label>
+                <select class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm">
+                  <option>Manufacturer</option>
+                  <option>Wholesaler</option>
+                  <option>Distributor</option>
+                  <option>Retailer</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-sm text-text-primary font-medium">Mobile Number</label>
+                <input type="tel" required placeholder="+91 98250 11223" class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm tabular-nums">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-sm text-text-primary font-medium">GSTIN (Optional for Enquiry)</label>
+                <input type="text" placeholder="24AABCM7721K1Z8" class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm uppercase">
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-label text-label-sm text-text-primary font-medium">Product Categories &amp; Monthly Capacity</label>
+              <textarea rows="3" required placeholder="e.g., Sports shoes &amp; school shoes, 2,000 pairs/month..." class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm"></textarea>
+            </div>
+            <button type="submit" class="w-fit bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-6 py-2.5 rounded-lg">Submit Seller Enquiry</button>
+          </form>
+
+          <!-- 3. Business Partnership Form -->
+          <form id="form-partnership" class="enquiry-form hidden flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-sm text-text-primary font-medium">Organization / Brand Name</label>
+                <input type="text" required placeholder="e.g., Horizon Logistics / Campus Group" class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-sm text-text-primary font-medium">Partnership Type</label>
+                <select class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm">
+                  <option>Institutional / School Bulk Supply</option>
+                  <option>Courier &amp; All-India Logistics Partner</option>
+                  <option>Regional Franchise / Distribution Hub</option>
+                  <option>Brand Co-Marketing &amp; Affiliate</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-label text-label-sm text-text-primary font-medium">Partnership Proposal</label>
+              <textarea rows="3" required placeholder="Describe your partnership scope, region, and contact details..." class="bg-surface border border-border rounded-lg px-3.5 py-2.5 text-body-sm"></textarea>
+            </div>
+            <button type="submit" class="w-fit bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-6 py-2.5 rounded-lg">Submit Partnership Proposal</button>
+          </form>
+
+          <!-- Live Support Ticket & Admin Enquiry Notification Card -->
+          <div id="ticket-confirmation" class="bg-surface-dim border border-primary rounded-xl p-5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-hover text-title-lg" aria-hidden="true">confirmation_number</span>
+                <span class="font-headline text-title-lg text-text-primary tabular-nums">Support Ticket: <span id="ticket-id">#NB-TKT-2026-4819</span></span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-text-primary font-label text-label-sm font-medium">Admin Notified</span>
+            </div>
+            <p id="admin-notif-text" class="font-body text-body-sm text-text-secondary">
+              Real-time alert sent to Admin Control Center: New enquiry logged and queued for 2-hour SLA response.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Google Maps Location & Offices -->
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm">
+            <!-- Visual Map Card -->
+            <div class="relative bg-surface-container h-64 flex items-center justify-center overflow-hidden border-b border-border">
+              <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="600" height="300" fill="#f1f5f9"></rect>
+                <path d="M0 90H600M0 190H600M140 0V300M340 0V300M480 0V300" stroke="#e2e8f0" stroke-width="6"></path>
+                <path d="M40 260L220 140L440 160L580 50" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"></path>
+                <circle cx="300" cy="145" r="36" fill="#2563eb" fill-opacity="0.15"></circle>
+                <circle cx="300" cy="145" r="14" fill="#2563eb"></circle>
+                <circle cx="300" cy="145" r="5" fill="#ffffff"></circle>
+              </svg>
+              <div class="relative z-10 mt-24 bg-surface border border-border rounded-lg px-4 py-2 shadow-md flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-hover text-title-lg" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm font-medium text-text-primary">Naresh Bhai Footwear Hub, Agra &amp; Mumbai</span>
+              </div>
+            </div>
+
+            <div class="p-6 flex flex-col gap-4">
+              <h2 class="font-headline text-title-lg text-text-primary">Google Maps Location &amp; Offices</h2>
+              <div class="flex flex-col gap-3 font-body text-body-sm">
+                <div>
+                  <p class="font-medium text-text-primary">Manufacturing &amp; Wholesale Hub (Agra)</p>
+                  <p class="text-text-secondary">Plot 42, Hing Ki Mandi Footwear Market, Agra, Uttar Pradesh - 282003</p>
+                </div>
+                <div>
+                  <p class="font-medium text-text-primary">Corporate &amp; Retail Support Office (Mumbai)</p>
+                  <p class="text-text-secondary">Unit 304, Trade Center, Lower Parel, Mumbai, Maharashtra - 400013</p>
+                </div>
+              </div>
+              <a href="https://maps.google.com/?q=Agra+Footwear+Market" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-surface-container hover:bg-surface-dim border border-border text-text-primary font-body text-body-sm font-medium px-4 py-2.5 rounded-lg transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">map</span>
+                <span>Open in Google Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Admin Notification Feed Preview -->
+          <div class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-lg text-text-primary">Admin Enquiry Notification</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary-hover font-label text-label-sm font-medium">Live Sync</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary">
+              Every Customer Complaint, Seller Enquiry, and Partnership submission triggers an instant ticket alert inside the Admin Control Center &amp; WhatsApp Admin Desk.
+            </p>
+            <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm font-medium text-primary-hover hover:underline">Open Admin Control Center →</a>
+          </div>
+        </aside>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.enquiry-tab');
+      var forms = document.querySelectorAll('.enquiry-form');
+      var activeType = 'Customer Complaint';
+      var ticketIdEl = document.getElementById('ticket-id');
+      var notifTextEl = document.getElementById('admin-notif-text');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-form-tab');
+          activeType = tab.textContent.trim();
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('bg-surface-container', 'text-text-primary', 'border', 'border-border');
+          });
+          tab.classList.remove('bg-surface-container', 'text-text-primary', 'border', 'border-border');
+          tab.classList.add('bg-primary', 'text-on-primary');
+
+          forms.forEach(function (f) {
+            if (f.id === 'form-' + key) {
+              f.classList.remove('hidden');
+              f.classList.add('flex');
+            } else {
+              f.classList.add('hidden');
+              f.classList.remove('flex');
+            }
+          });
+        });
+      });
+
+      forms.forEach(function (f) {
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var num = Math.floor(1000 + Math.random() * 9000);
+          var tkt = '#NB-TKT-2026-' + num;
+          if (ticketIdEl) ticketIdEl.textContent = tkt;
+          if (notifTextEl) {
+            notifTextEl.textContent = 'Admin Notification sent for ' + activeType + ' (' + tkt + '). Assigned to support desk.';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

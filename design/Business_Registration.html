@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Registration — Naresh Bhai Footwear Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="48acbdb71c5497da===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563eb',
+        'primary-hover': '#1d4ed8',
+        'on-primary': '#ffffff',
+        secondary: '#64748b',
+        neutral: '#0f172a',
+        accent: '#f59e0b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Roboto"', 'sans-serif'],
+        display: ['"Google Sans"', 'sans-serif'],
+        headline: ['"Google Sans"', 'sans-serif'],
+        title: ['"Google Sans"', 'sans-serif'],
+        body: ['"Roboto"', 'sans-serif'],
+        label: ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border shadow-sm">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+        <a href="../homepage/Homepage.html" class="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 19.5C4 18.1193 5.11929 17 6.5 17H22.5C23.8807 17 25 18.1193 25 19.5V20.5C25 21.3284 24.3284 22 23.5 22H5.5C4.67157 22 4 21.3284 4 20.5V19.5Z" fill="#ffffff"></path>
+              <path d="M6.2 15.5L9.8 7.5C10.1 6.8 10.9 6.5 11.6 6.8L14.5 8.1C15.5 8.6 16.7 8.4 17.5 7.6L19.1 6L23.5 13.8C23.9 14.5 23.4 15.5 22.5 15.5H6.2Z" fill="#f59e0b"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-text-primary leading-tight" data-design-text-token="title-lg">Naresh Bhai</span>
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider" data-design-text-token="label-sm">B2B Wholesale Portal</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-4">
+          <a href="../seller-dashboard/SellerDashboard.html" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors" data-design-text-token="body-sm">Seller Dashboard</a>
+          <a href="../homepage/Homepage.html" class="font-body text-body-sm text-primary hover:text-primary-hover transition-colors" data-design-text-token="body-sm">Back to Storefront</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-10">
+      <div class="mb-8">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary-hover font-label text-label-sm font-medium mb-3" data-design-text-token="label-sm">Wholesale Business System</span>
+        <h1 class="font-headline text-headline-lg text-text-primary mb-2" data-design-text-token="headline-lg">Register Your Business Account</h1>
+        <p class="font-body text-body-md text-text-secondary max-w-prose" data-design-text-token="body-md">
+          Choose your business role to unlock dedicated party-to-party pricing, bulk Minimum Order Quantity (MOQ) slabs, and direct GST invoicing.
+        </p>
+      </div>
+
+      <!-- 4 Separate Business Account Types -->
+      <section aria-label="Business Account Types" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <button type="button" data-role-card="Manufacturer" class="role-card text-left bg-surface border-2 border-primary rounded-xl p-5 flex flex-col gap-2 shadow-sm transition-colors duration-fast">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">factory</span>
+            </span>
+            <span class="role-pill px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Selected</span>
+          </div>
+          <h2 class="font-title text-title-lg text-text-primary mt-1" data-design-text-token="title-lg">Manufacturer</h2>
+          <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Factory-direct bulk catalog upload, MOQ slabs, and distributor supply.</p>
+        </button>
+
+        <button type="button" data-role-card="Wholesaler" class="role-card text-left bg-surface border border-border hover:border-primary rounded-xl p-5 flex flex-col gap-2 shadow-sm transition-colors duration-fast">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warehouse</span>
+            </span>
+            <span class="role-pill hidden px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Selected</span>
+          </div>
+          <h2 class="font-title text-title-lg text-text-primary mt-1" data-design-text-token="title-lg">Wholesaler</h2>
+          <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Multi-brand carton lots, party-to-party billing, and regional fulfillment.</p>
+        </button>
+
+        <button type="button" data-role-card="Distributor" class="role-card text-left bg-surface border border-border hover:border-primary rounded-xl p-5 flex flex-col gap-2 shadow-sm transition-colors duration-fast">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            </span>
+            <span class="role-pill hidden px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Selected</span>
+          </div>
+          <h2 class="font-title text-title-lg text-text-primary mt-1" data-design-text-token="title-lg">Distributor</h2>
+          <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">State-wide territory stock, sub-dealer orders, and credit settlement.</p>
+        </button>
+
+        <button type="button" data-role-card="Retailer" class="role-card text-left bg-surface border border-border hover:border-primary rounded-xl p-5 flex flex-col gap-2 shadow-sm transition-colors duration-fast">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+            </span>
+            <span class="role-pill hidden px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Selected</span>
+          </div>
+          <h2 class="font-title text-title-lg text-text-primary mt-1" data-design-text-token="title-lg">Retailer</h2>
+          <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Access wholesale rates, low MOQ assortments, and GST input credit.</p>
+        </button>
+      </section>
+
+      <!-- Registration Form & Account Benefits -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <form id="b2b-reg-form" class="lg:col-span-8 bg-surface border border-border rounded-xl p-6 md:p-8 flex flex-col gap-6 shadow-sm">
+          <div class="flex items-center justify-between border-b border-border-subtle pb-4">
+            <div>
+              <h2 id="form-role-heading" class="font-headline text-headline-sm text-text-primary" data-design-text-token="headline-sm">Manufacturer Registration</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Complete your KYC &amp; Party-to-Party business profile for instant verification.</p>
+            </div>
+            <span class="font-label text-label-sm text-primary font-medium" data-design-text-token="label-sm">Step 1 of 1</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-1.5">
+              <label for="biz-name" class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">Registered Business / Shop Name</label>
+              <input id="biz-name" type="text" required placeholder="e.g., Apex Footwear Industries Pvt. Ltd." class="bg-surface border border-border focus:border-primary rounded-lg px-3.5 py-2.5 font-body text-body-sm text-text-primary">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="owner-name" class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">Authorized Owner / Partner Name</label>
+              <input id="owner-name" type="text" required placeholder="e.g., Rajeshwar Sharma" class="bg-surface border border-border focus:border-primary rounded-lg px-3.5 py-2.5 font-body text-body-sm text-text-primary">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="biz-mobile" class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">Mobile Number (WhatsApp Enabled)</label>
+              <input id="biz-mobile" type="tel" required placeholder="+91 98765 43210" class="bg-surface border border-border focus:border-primary rounded-lg px-3.5 py-2.5 font-body text-body-sm text-text-primary tabular-nums">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="biz-email" class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">Business Email Address</label>
+              <input id="biz-email" type="email" required placeholder="accounts@apexfootwear.in" class="bg-surface border border-border focus:border-primary rounded-lg px-3.5 py-2.5 font-body text-body-sm text-text-primary">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="gst-num" class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">GSTIN Number</label>
+              <input id="gst-num" type="text" required placeholder="27AABCU9603R1ZM" class="bg-surface border border-border focus:border-primary rounded-lg px-3.5 py-2.5 font-body text-body-sm text-text-primary uppercase">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="pan-num" class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">Business PAN Number</label>
+              <input id="pan-num" type="text" required placeholder="AABCU9603R" class="bg-surface border border-border focus:border-primary rounded-lg px-3.5 py-2.5 font-body text-body-sm text-text-primary uppercase">
+            </div>
+
+            <div class="md:col-span-2 flex flex-col gap-1.5">
+              <label for="biz-address" class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">Warehouse / Shop Full Address &amp; PIN Code</label>
+              <input id="biz-address" type="text" required placeholder="Plot 42, Leather &amp; Footwear Industrial Estate, Agra, UP - 282001" class="bg-surface border border-border focus:border-primary rounded-lg px-3.5 py-2.5 font-body text-body-sm text-text-primary">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="bank-acc" class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">Settlement Bank Account Number</label>
+              <input id="bank-acc" type="text" required placeholder="XXXX-XXXX-4821" class="bg-surface border border-border focus:border-primary rounded-lg px-3.5 py-2.5 font-body text-body-sm text-text-primary tabular-nums">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="ifsc-code" class="font-label text-label-sm text-text-primary font-medium" data-design-text-token="label-sm">IFSC Code</label>
+              <input id="ifsc-code" type="text" required placeholder="HDFC0001245" class="bg-surface border border-border focus:border-primary rounded-lg px-3.5 py-2.5 font-body text-body-sm text-text-primary uppercase">
+            </div>
+          </div>
+
+          <div class="bg-surface-dim border border-border rounded-lg p-4 flex items-start gap-3">
+            <input id="party-agree" type="checkbox" checked class="mt-1 rounded border-border text-primary focus:ring-primary">
+            <label for="party-agree" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">
+              Enable <strong class="text-text-primary">Party-to-Party Business</strong> mode for direct B2B negotiations, custom MOQ quotes, and automated GST tax invoices.
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <span id="reg-status" class="font-body text-body-sm text-success font-medium hidden" data-design-text-token="body-sm">Application submitted for Seller Verification!</span>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="ml-auto inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-6 py-3 rounded-lg transition-colors duration-fast">
+              <span data-design-text-token="body-sm">Submit Business Registration</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Account Privileges Summary -->
+        <aside class="lg:col-span-4 bg-surface-dim border border-border rounded-xl p-6 flex flex-col gap-5">
+          <h3 id="perk-title" class="font-headline text-title-lg text-text-primary" data-design-text-token="title-lg">Manufacturer Account Perks</h3>
+          <ul class="flex flex-col gap-3.5">
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">sell</span>
+              <div>
+                <p class="font-body text-body-sm font-medium text-text-primary" data-design-text-token="body-sm">Dual Wholesale &amp; Retail Pricing</p>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Set separate MRP and tiered bulk rates per SKU.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">inventory_2</span>
+              <div>
+                <p class="font-body text-body-sm font-medium text-text-primary" data-design-text-token="body-sm">Custom MOQ Rules</p>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Enforce minimum carton or pair quantities (e.g. 12, 24, 60 pairs).</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">handshake</span>
+              <div>
+                <p class="font-body text-body-sm font-medium text-text-primary" data-design-text-token="body-sm">Party-to-Party Direct Trade</p>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Connect directly with verified wholesalers and retailers across India.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">receipt_long</span>
+              <div>
+                <p class="font-body text-body-sm font-medium text-text-primary" data-design-text-token="body-sm">Automated Payouts &amp; GST</p>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Transparent commission ledger with scheduled bank settlements.</p>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.role-card');
+      var heading = document.getElementById('form-role-heading');
+      var perkTitle = document.getElementById('perk-title');
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var role = card.getAttribute('data-role-card');
+          cards.forEach(function (c) {
+            c.classList.remove('border-2', 'border-primary');
+            c.classList.add('border', 'border-border');
+            var pill = c.querySelector('.role-pill');
+            if (pill) pill.classList.add('hidden');
+          });
+          card.classList.remove('border', 'border-border');
+          card.classList.add('border-2', 'border-primary');
+          var activePill = card.querySelector('.role-pill');
+          if (activePill) activePill.classList.remove('hidden');
+          if (heading) heading.textContent = role + ' Registration';
+          if (perkTitle) perkTitle.textContent = role + ' Account Perks';
+        });
+      });
+
+      var form = document.getElementById('b2b-reg-form');
+      var status = document.getElementById('reg-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
