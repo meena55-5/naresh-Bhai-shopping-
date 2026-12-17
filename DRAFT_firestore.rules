@@ -26,11 +26,14 @@ service cloud.firestore {
     }
 
     function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return isSignedIn() && (
+        request.auth.token.email_verified == true ||
+        (request.auth.token.phone_number is string && request.auth.token.phone_number.size() >= 10)
+      );
     }
 
     function isAdmin() {
-      return isVerifiedUser() && (
+      return isSignedIn() && request.auth.token.email_verified == true && (
         exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
         request.auth.token.email == 'nareshboy341@gmail.com'
       );
@@ -152,6 +155,21 @@ service cloud.firestore {
       data.updatedAt is timestamp;
     }
 
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'phoneNumber', 'role', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'displayName', 'phoneNumber', 'role', 'createdAt', 'updatedAt'
+      ]) &&
+      data.uid is string && isValidId(data.uid) &&
+      data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+      data.phoneNumber is string && data.phoneNumber.size() >= 10 && data.phoneNumber.size() <= 16 && data.phoneNumber.matches('^\\+91[0-9]{10}$') &&
+      data.role == 'customer' &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
     // --- Collection Rules ---
 
     // Connection probe
@@ -258,6 +276,30 @@ service cloud.firestore {
         incoming().updatedAt == request.time &&
         isAdmin() &&
         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Registered Customer Profiles (Strict PII Isolation & No Role Escalation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().role == 'customer' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().role == existing().role &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phoneNumber', 'updatedAt']);
       allow delete: if false;
     }
   }

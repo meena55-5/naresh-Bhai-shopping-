@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   collection,
   doc,
+  getDoc,
   getDocs,
   limit,
   query,
@@ -11,7 +12,17 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { auth, db, handleFirestoreError, OperationType, signInWithGoogle, signOutUser } from '../firebase';
+import {
+  auth,
+  clearAccessToken,
+  db,
+  googleSignIn,
+  handleFirestoreError,
+  initAuth,
+  OperationType,
+  signOutUser,
+} from '../firebase';
+import { DriveApiError, uploadFileToDrive } from '../services/driveApi';
 import {
   INITIAL_BULK_ORDERS,
   INITIAL_BUSINESS_APPLICATIONS,
@@ -27,6 +38,7 @@ import {
   BusinessAccountType,
   BusinessApplication,
   CartItem,
+  CustomerProfile,
   Language,
   OrderRecord,
   OrderStatus,
@@ -49,6 +61,21 @@ interface MarketplaceContextValue {
   user: User | null;
   authReady: boolean;
   isAdminUser: boolean;
+  isCustomerPhoneUser: boolean;
+  customerProfile: CustomerProfile | null;
+  isPhoneAuthModalOpen: boolean;
+  setIsPhoneAuthModalOpen: (open: boolean) => void;
+  completePhoneAuthSession: (signedInUser: User, fullName?: string) => Promise<void>;
+  isAdminSigningIn: boolean;
+  adminAuthError: string | null;
+  handleAdminSignIn: () => Promise<void>;
+  driveAccessToken: string | null;
+  isCheckingDriveAuth: boolean;
+  isDriveSigningIn: boolean;
+  driveAuthNotice: string | null;
+  connectGoogleDrive: () => Promise<string | null>;
+  invalidateDriveToken: () => void;
+  saveDocumentToDrive: (fileName: string, content: Blob | string, mimeType: string) => Promise<boolean>;
   handleSignIn: () => Promise<void>;
   handleSignOut: () => Promise<void>;
   products: Product[];
@@ -136,6 +163,15 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [language, setLanguage] = useState<Language>('en');
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [adminDocExists, setAdminDocExists] = useState(false);
+  const [customerProfile, setCustomerProfile] = useState<CustomerProfile | null>(null);
+  const [isPhoneAuthModalOpen, setIsPhoneAuthModalOpen] = useState(false);
+  const [isAdminSigningIn, setIsAdminSigningIn] = useState(false);
+  const [adminAuthError, setAdminAuthError] = useState<string | null>(null);
+  const [driveAccessToken, setDriveAccessToken] = useState<string | null>(null);
+  const [isCheckingDriveAuth, setIsCheckingDriveAuth] = useState(true);
+  const [isDriveSigningIn, setIsDriveSigningIn] = useState(false);
+  const [driveAuthNotice, setDriveAuthNotice] = useState<string | null>(null);
 
   const [products, setProducts] = useState<Product[]>(() =>
     loadLocal('nb_products_v1', INITIAL_PRODUCTS)
@@ -232,14 +268,36 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
     localStorage.setItem('nb_tickets_v1', JSON.stringify(tickets));
   }, [tickets]);
 
-  const isAdminUser = Boolean(user?.email === ADMIN_EMAIL && user?.emailVerified);
+  const isCustomerPhoneUser = Boolean(user?.phoneNumber);
+  const isAdminUser = Boolean(
+    user?.emailVerified && (user?.email === ADMIN_EMAIL || adminDocExists)
+  );
+  const isVerifiedSession = Boolean(user && (user.emailVerified || user.phoneNumber));
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (firebaseUser) => {
+    const unsubAuth = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser);
       setAuthReady(true);
+      if (!firebaseUser) {
+        setCustomerProfile(null);
+        setAdminDocExists(false);
+      }
     });
-    return unsub;
+    const unsubDrive = initAuth(
+      (signedInUser, accessToken) => {
+        setUser(signedInUser);
+        setDriveAccessToken(accessToken);
+        setIsCheckingDriveAuth(false);
+      },
+      () => {
+        setDriveAccessToken(null);
+        setIsCheckingDriveAuth(false);
+      }
+    );
+    return () => {
+      unsubAuth();
+      unsubDrive();
+    };
   }, []);
 
   // Load public products from Firestore (one-time bounded fetch)
@@ -300,6 +358,51 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
     async function syncUserData() {
       const uid = user!.uid;
+
+      if (user!.emailVerified && user!.email !== ADMIN_EMAIL) {
+        try {
+          const adminSnap = await getDoc(doc(db, 'admins', uid));
+          if (active) setAdminDocExists(adminSnap.exists());
+        } catch {
+          if (active) setAdminDocExists(false);
+        }
+      } else if (active) {
+        setAdminDocExists(false);
+      }
+
+      if (user!.phoneNumber) {
+        try {
+          const profileSnap = await getDoc(doc(db, 'users', uid));
+          if (active) {
+            if (profileSnap.exists()) {
+              const data = profileSnap.data();
+              setCustomerProfile({
+                uid,
+                displayName: String(data.displayName || user!.displayName || 'Customer'),
+                phoneNumber: String(data.phoneNumber || user!.phoneNumber),
+                role: 'customer',
+              });
+            } else {
+              setCustomerProfile({
+                uid,
+                displayName: user!.displayName || 'Verified Customer',
+                phoneNumber: user!.phoneNumber,
+                role: 'customer',
+              });
+            }
+          }
+        } catch {
+          if (active) {
+            setCustomerProfile({
+              uid,
+              displayName: user!.displayName || 'Verified Customer',
+              phoneNumber: user!.phoneNumber,
+              role: 'customer',
+            });
+          }
+        }
+      }
+
       try {
         const ordersQuery = isAdminUser
           ? query(collection(db, 'orders'), limit(30))
@@ -432,15 +535,158 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setLanguage((prev) => (prev === 'en' ? 'hi' : 'en'));
   }, []);
 
-  const handleSignIn = useCallback(async () => {
-    const signedIn = await signInWithGoogle();
-    if (signedIn) {
-      showToast(`Signed in as ${signedIn.displayName || signedIn.email}`);
+  const connectGoogleDrive = useCallback(async (): Promise<string | null> => {
+    setIsDriveSigningIn(true);
+    setDriveAuthNotice(null);
+    try {
+      const result = await googleSignIn();
+      setUser(result.user);
+      setDriveAccessToken(result.accessToken);
+      showToast(`Google Drive connected (${result.user.email || 'Google Account'})`);
+      return result.accessToken;
+    } catch (err) {
+      console.error('Google Drive sign-in error:', err);
+      setDriveAuthNotice(
+        'Google Drive sign-in was cancelled or blocked. Please allow pop-ups and try again.'
+      );
+      return null;
+    } finally {
+      setIsDriveSigningIn(false);
     }
   }, [showToast]);
 
+  const invalidateDriveToken = useCallback(() => {
+    clearAccessToken();
+    setDriveAccessToken(null);
+  }, []);
+
+  const saveDocumentToDrive = useCallback(
+    async (fileName: string, content: Blob | string, mimeType: string): Promise<boolean> => {
+      let token = driveAccessToken;
+      if (!token) {
+        token = await connectGoogleDrive();
+      }
+      if (!token) {
+        return false;
+      }
+      try {
+        await uploadFileToDrive({
+          accessToken: token,
+          fileName,
+          content,
+          mimeType,
+        });
+        showToast(`Saved "${fileName}" to Google Drive`);
+        return true;
+      } catch (err) {
+        if (err instanceof DriveApiError && err.status === 401) {
+          invalidateDriveToken();
+          setDriveAuthNotice('Google Drive session expired. Please sign in again.');
+          showToast('Google Drive session expired — please reconnect');
+        } else {
+          showToast(err instanceof Error ? err.message : 'Failed to upload to Google Drive');
+        }
+        return false;
+      }
+    },
+    [connectGoogleDrive, driveAccessToken, invalidateDriveToken, showToast]
+  );
+
+  const completePhoneAuthSession = useCallback(
+    async (signedInUser: User, fullName?: string) => {
+      setUser(signedInUser);
+      const cleanPhone = signedInUser.phoneNumber || '';
+      const resolvedName =
+        (fullName && fullName.trim().slice(0, 100)) ||
+        signedInUser.displayName?.trim() ||
+        'Verified Customer';
+
+      setCustomerProfile({
+        uid: signedInUser.uid,
+        displayName: resolvedName,
+        phoneNumber: cleanPhone,
+        role: 'customer',
+      });
+
+      if (/^\+91[0-9]{10}$/.test(cleanPhone)) {
+        try {
+          const userRef = doc(db, 'users', signedInUser.uid);
+          const existingSnap = await getDoc(userRef);
+          if (existingSnap.exists()) {
+            await updateDoc(userRef, {
+              displayName: resolvedName,
+              phoneNumber: cleanPhone,
+              updatedAt: serverTimestamp(),
+            });
+          } else {
+            await setDoc(userRef, {
+              uid: signedInUser.uid,
+              displayName: resolvedName,
+              phoneNumber: cleanPhone,
+              role: 'customer',
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+          }
+        } catch (err) {
+          console.warn('Customer profile Firestore sync skipped:', err);
+        }
+      }
+
+      setIsPhoneAuthModalOpen(false);
+      showToast(`Signed in with ${cleanPhone || 'mobile number'}`);
+    },
+    [showToast]
+  );
+
+  const handleAdminSignIn = useCallback(async () => {
+    setIsAdminSigningIn(true);
+    setAdminAuthError(null);
+    try {
+      if (user && !user.email) {
+        await signOutUser();
+        setCustomerProfile(null);
+      }
+      const result = await googleSignIn();
+      setUser(result.user);
+      setDriveAccessToken(result.accessToken);
+      if (result.user.email === ADMIN_EMAIL && result.user.emailVerified) {
+        showToast(`Admin verified: ${result.user.email}`);
+        return;
+      }
+      try {
+        const adminSnap = await getDoc(doc(db, 'admins', result.user.uid));
+        if (adminSnap.exists() && result.user.emailVerified) {
+          setAdminDocExists(true);
+          showToast(`Admin verified: ${result.user.email}`);
+          return;
+        }
+      } catch {
+        // Not an admin record
+      }
+      setAdminAuthError(
+        `Access denied for ${result.user.email || 'this account'}. Admin Control Center requires authorized Super Admin credentials.`
+      );
+      await signOutUser();
+      setDriveAccessToken(null);
+    } catch (err) {
+      console.error('Admin sign-in error:', err);
+      setAdminAuthError('Admin sign-in was cancelled or blocked. Please allow pop-ups and try again.');
+    } finally {
+      setIsAdminSigningIn(false);
+    }
+  }, [showToast, user]);
+
+  const handleSignIn = useCallback(async () => {
+    setIsPhoneAuthModalOpen(true);
+  }, []);
+
   const handleSignOut = useCallback(async () => {
     await signOutUser();
+    setDriveAccessToken(null);
+    setCustomerProfile(null);
+    setAdminDocExists(false);
+    setAdminAuthError(null);
     showToast('Signed out');
   }, [showToast]);
 
@@ -572,7 +818,7 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
         imageUrl: cart[0]?.imageUrl || STITCH_IMAGES.shoe_runner_blue,
       };
 
-      if (user && user.emailVerified) {
+      if (isVerifiedSession && user) {
         try {
           await setDoc(doc(db, 'orders', docId), {
             orderNumber: newOrder.orderNumber,
@@ -614,12 +860,12 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
       showToast(`Order #${orderNum} confirmed!`);
       return newOrder;
     },
-    [cart, clearCart, showToast, user]
+    [cart, clearCart, isVerifiedSession, showToast, user]
   );
 
   const requestOrderAction = useCallback(
     async (orderId: string, nextStatus: OrderStatus) => {
-      if (user && user.emailVerified) {
+      if (isVerifiedSession && user) {
         try {
           await updateDoc(doc(db, 'orders', orderId), {
             orderStatus: nextStatus,
@@ -642,7 +888,7 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
       );
       showToast(`Order updated: ${nextStatus}`);
     },
-    [showToast, user]
+    [isVerifiedSession, showToast, user]
   );
 
   const publishProduct = useCallback(
@@ -694,7 +940,7 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
         sellerUid: user?.uid || 'demo-seller',
       };
 
-      if (user && user.emailVerified) {
+      if (isVerifiedSession && user) {
         try {
           await setDoc(doc(db, 'products', id), {
             sku: newProduct.sku,
@@ -724,7 +970,7 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
       showToast(`${cleanName} published to marketplace!`);
       return newProduct;
     },
-    [showToast, user]
+    [isVerifiedSession, showToast, user]
   );
 
   const updateBulkOrderStatus = useCallback(
@@ -771,7 +1017,7 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
         docsSummary: 'GST_Cert.pdf · Cancelled_Cheque.jpg',
       };
 
-      if (user && user.emailVerified) {
+      if (isVerifiedSession && user) {
         try {
           await setDoc(doc(db, 'businessApplications', id), {
             applicationCode: appRecord.applicationCode,
@@ -800,7 +1046,7 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
       showToast(`Application ${code} submitted for KYC Review!`);
       return appRecord;
     },
-    [showToast, user]
+    [isVerifiedSession, showToast, user]
   );
 
   const updateVerificationStatus = useCallback(
@@ -844,7 +1090,7 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
         createdAtLabel: 'Just now',
       };
 
-      if (user && user.emailVerified) {
+      if (isVerifiedSession && user) {
         try {
           await setDoc(doc(db, 'supportTickets', id), {
             ticketCode: ticket.ticketCode,
@@ -867,7 +1113,7 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
       showToast(`Ticket ${code} registered & Admin notified`);
       return ticket;
     },
-    [showToast, user]
+    [isVerifiedSession, showToast, user]
   );
 
   return (
@@ -882,6 +1128,21 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
         user,
         authReady,
         isAdminUser,
+        isCustomerPhoneUser,
+        customerProfile,
+        isPhoneAuthModalOpen,
+        setIsPhoneAuthModalOpen,
+        completePhoneAuthSession,
+        isAdminSigningIn,
+        adminAuthError,
+        handleAdminSignIn,
+        driveAccessToken,
+        isCheckingDriveAuth,
+        isDriveSigningIn,
+        driveAuthNotice,
+        connectGoogleDrive,
+        invalidateDriveToken,
+        saveDocumentToDrive,
         handleSignIn,
         handleSignOut,
         products,

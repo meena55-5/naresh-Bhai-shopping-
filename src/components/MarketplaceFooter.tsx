@@ -60,6 +60,13 @@ export const MarketplaceFooter: React.FC = () => {
           >
             Referrals, Affiliates &amp; PWA
           </button>
+          <button
+            type="button"
+            onClick={() => navigate('drive')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Google Drive Business Vault
+          </button>
         </div>
 
         <div className="flex flex-col gap-2">

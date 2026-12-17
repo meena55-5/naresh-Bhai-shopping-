@@ -1,18 +1,33 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { SmartImage } from '../components/SmartImage';
 
 export const CheckoutPage: React.FC = () => {
-  const { cart, updateCartQty, removeCartItem, placeOrder, navigate, showToast } = useMarketplace();
+  const {
+    cart,
+    updateCartQty,
+    removeCartItem,
+    placeOrder,
+    navigate,
+    showToast,
+    user,
+    customerProfile,
+    setIsPhoneAuthModalOpen,
+  } = useMarketplace();
 
-  const [buyerName, setBuyerName] = useState('Vikram Mehta');
-  const [buyerPhone, setBuyerPhone] = useState('+91 98201 44510');
+  const [buyerName, setBuyerName] = useState(customerProfile?.displayName || 'Vikram Mehta');
+  const [buyerPhone, setBuyerPhone] = useState(user?.phoneNumber || '+91 98201 44510');
   const [shippingAddress, setShippingAddress] = useState('14 Marine Drive, Marine Lines, Mumbai');
   const [pinCode, setPinCode] = useState('400001');
   const [paymentMethod, setPaymentMethod] = useState('Google Pay (UPI)');
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (customerProfile?.displayName) setBuyerName(customerProfile.displayName);
+    if (user?.phoneNumber) setBuyerPhone(user.phoneNumber);
+  }, [customerProfile?.displayName, user?.phoneNumber]);
 
   const subtotal = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const totalPairs = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -75,6 +90,27 @@ export const CheckoutPage: React.FC = () => {
           ← Continue Shopping
         </button>
       </div>
+
+      {!user && (
+        <div className="bg-surface-container border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">
+              smartphone
+            </span>
+            <p className="font-body text-body-sm text-text-primary">
+              Sign in with your <strong>+91 mobile number &amp; 6-digit OTP</strong> to save this
+              order to your account (no email or password required).
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsPhoneAuthModalOpen(true)}
+            className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium shrink-0"
+          >
+            Login / Register via OTP
+          </button>
+        </div>
+      )}
 
       {cart.length === 0 ? (
         <div className="bg-surface border border-border rounded-xl p-12 text-center flex flex-col items-center gap-3">

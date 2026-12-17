@@ -9,6 +9,7 @@ export const SellerDashboardPage: React.FC = () => {
     payouts,
     publishProduct,
     updateBulkOrderStatus,
+    saveDocumentToDrive,
     navigate,
     showToast,
   } = useMarketplace();
@@ -24,13 +25,18 @@ export const SellerDashboardPage: React.FC = () => {
 
   const lowStockCount = products.filter((p) => p.stockQty < 25).length;
 
-  const handleExportCsv = () => {
+  const buildSalesCsv = () => {
     const header = 'SKU,Product,RetailPrice,WholesalePrice,MOQ,StockQty\n';
     const rows = products
       .slice(0, 12)
       .map((p) => `${p.sku},"${p.name}",${p.retailPrice},${p.wholesalePrice},${p.moq},${p.stockQty}`)
       .join('\n');
-    const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8' });
+    return header + rows;
+  };
+
+  const handleExportCsv = () => {
+    const csv = buildSalesCsv();
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -38,6 +44,15 @@ export const SellerDashboardPage: React.FC = () => {
     link.click();
     URL.revokeObjectURL(url);
     showToast('CSV sales report exported');
+  };
+
+  const handleBackupSalesToDrive = async () => {
+    const csv = buildSalesCsv();
+    await saveDocumentToDrive(
+      `NareshBhai_Seller_Sales_${new Date().toISOString().slice(0, 10)}.csv`,
+      csv,
+      'text/csv'
+    );
   };
 
   const handleUploadSubmit = async (e: React.FormEvent) => {
@@ -192,16 +207,28 @@ export const SellerDashboardPage: React.FC = () => {
                   SKU performance across retail units, bulk MOQ cartons, and net margin.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleExportCsv}
-                className="inline-flex items-center gap-1.5 bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-body-sm font-medium px-4 py-2 rounded-lg"
-              >
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                  download
-                </span>
-                <span>Export CSV Report</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleExportCsv}
+                  className="inline-flex items-center gap-1.5 bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-body-sm font-medium px-4 py-2 rounded-lg"
+                >
+                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                    download
+                  </span>
+                  <span>Export CSV Report</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleBackupSalesToDrive}
+                  className="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-4 py-2 rounded-lg"
+                >
+                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                    add_to_drive
+                  </span>
+                  <span>Save to Google Drive</span>
+                </button>
+              </div>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">

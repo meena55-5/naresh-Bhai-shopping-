@@ -39,7 +39,10 @@ export const MarketplaceHeader: React.FC = () => {
     wishlistIds,
     setIsBagDrawerOpen,
     user,
-    handleSignIn,
+    customerProfile,
+    isAdminUser,
+    isCustomerPhoneUser,
+    setIsPhoneAuthModalOpen,
     handleSignOut,
     setActiveCategoryFilter,
     showToast,
@@ -113,22 +116,42 @@ export const MarketplaceHeader: React.FC = () => {
               <span>{language === 'en' ? 'EN / हिंदी' : 'हिंदी / EN'}</span>
             </button>
             {user ? (
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="font-label text-label-sm text-on-primary/90 hover:text-accent transition-colors whitespace-nowrap"
-                title={user.email || 'Signed In'}
-              >
-                {user.displayName?.split(' ')[0] || 'Account'} · Sign Out
-              </button>
+              <div className="inline-flex items-center gap-3">
+                <span className="font-label text-label-sm text-accent whitespace-nowrap tabular-nums">
+                  {isAdminUser
+                    ? `Admin: ${user.email}`
+                    : isCustomerPhoneUser
+                    ? `${customerProfile?.displayName || 'Customer'} (${user.phoneNumber})`
+                    : user.displayName || user.email}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="font-label text-label-sm text-on-primary/90 hover:text-accent transition-colors whitespace-nowrap"
+                >
+                  Log Out
+                </button>
+              </div>
             ) : (
-              <button
-                type="button"
-                onClick={handleSignIn}
-                className="font-label text-label-sm text-on-primary hover:text-accent transition-colors whitespace-nowrap"
-              >
-                Sign In
-              </button>
+              <div className="inline-flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setIsPhoneAuthModalOpen(true)}
+                  className="inline-flex items-center gap-1 font-label text-label-sm text-accent hover:text-on-primary transition-colors whitespace-nowrap"
+                >
+                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                    smartphone
+                  </span>
+                  <span>Mobile Login / Register</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('admin')}
+                  className="font-label text-label-sm text-on-primary/85 hover:text-accent transition-colors whitespace-nowrap"
+                >
+                  Admin Login
+                </button>
+              </div>
             )}
           </div>
         </div>
@@ -313,6 +336,18 @@ export const MarketplaceHeader: React.FC = () => {
                 }`}
               >
                 Rewards &amp; Offers
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('drive')}
+                className={`inline-flex items-center gap-1 font-body text-body-sm whitespace-nowrap transition-colors ${
+                  route === 'drive' ? 'font-medium text-primary' : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  add_to_drive
+                </span>
+                <span>Google Drive</span>
               </button>
               <button
                 type="button"

@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { useMarketplace } from '../context/MarketplaceContext';
 
 export const AdminControlCenterPage: React.FC = () => {
-  const { products, orders, businessApps, tickets, navigate, showToast } = useMarketplace();
+  const { products, orders, businessApps, tickets, navigate, showToast, handleSignOut } =
+    useMarketplace();
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(true);
   const [fraudShieldActive, setFraudShieldActive] = useState(true);
 
@@ -61,6 +62,13 @@ export const AdminControlCenterPage: React.FC = () => {
               className="px-3.5 py-2 rounded-lg bg-surface text-text-primary font-body text-body-sm font-medium"
             >
               View Live Site
+            </button>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="px-3.5 py-2 rounded-lg border border-on-primary/30 text-on-primary hover:bg-on-primary/10 font-body text-body-sm font-medium"
+            >
+              Admin Sign Out
             </button>
           </div>
         </div>

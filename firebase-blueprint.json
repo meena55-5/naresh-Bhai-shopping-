@@ -95,6 +95,20 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["ticketCode", "userId", "ticketType", "senderName", "contactInfo", "category", "details", "status", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered customer account linked to a verified +91 Indian mobile number.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phoneNumber": { "type": "string", "minLength": 10, "maxLength": 16, "pattern": "^\\+91[0-9]{10}$" },
+        "role": { "type": "string", "enum": ["customer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "phoneNumber", "role", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -113,6 +127,10 @@
     "/supportTickets/{ticketId}": {
       "schema": { "$ref": "#/entities/SupportTicket" },
       "description": "Support complaints, seller enquiries, and partnership requests."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profiles authenticated via +91 Firebase Phone Auth."
     }
   }
 }

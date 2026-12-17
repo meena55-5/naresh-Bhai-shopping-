@@ -15,6 +15,9 @@ import { AdminControlCenterPage } from './pages/AdminControlCenterPage';
 import { ContactUsPage } from './pages/ContactUsPage';
 import { SupportHelpPage } from './pages/SupportHelpPage';
 import { MarketingHubPage } from './pages/MarketingHubPage';
+import { GoogleDrivePage } from './pages/GoogleDrivePage';
+import { CustomerPhoneAuthModal } from './components/CustomerPhoneAuthModal';
+import { AdminAuthGate } from './components/AdminAuthGate';
 
 const MarketplaceShell: React.FC = () => {
   const { route, toastMessage } = useMarketplace();
@@ -34,15 +37,25 @@ const MarketplaceShell: React.FC = () => {
       case 'register':
         return <BusinessRegistrationPage />;
       case 'verification':
-        return <SellerVerificationPage />;
+        return (
+          <AdminAuthGate portalTitle="Seller KYC Verification">
+            <SellerVerificationPage />
+          </AdminAuthGate>
+        );
       case 'admin':
-        return <AdminControlCenterPage />;
+        return (
+          <AdminAuthGate portalTitle="Admin Control Center">
+            <AdminControlCenterPage />
+          </AdminAuthGate>
+        );
       case 'contact':
         return <ContactUsPage />;
       case 'support':
         return <SupportHelpPage />;
       case 'marketing':
         return <MarketingHubPage />;
+      case 'drive':
+        return <GoogleDrivePage />;
       default:
         return <HomePage />;
     }
@@ -54,6 +67,7 @@ const MarketplaceShell: React.FC = () => {
       {renderActivePage()}
       <MarketplaceFooter />
       <BagDrawer />
+      <CustomerPhoneAuthModal />
 
       {toastMessage && (
         <div

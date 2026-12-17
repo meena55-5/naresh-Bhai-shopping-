@@ -4,15 +4,23 @@ import { SmartImage } from '../components/SmartImage';
 import { OrderRecord } from '../types';
 
 export const OrdersPage: React.FC = () => {
-  const { orders, payments, products, addToCart, requestOrderAction, navigate, showToast } =
-    useMarketplace();
+  const {
+    orders,
+    payments,
+    products,
+    addToCart,
+    requestOrderAction,
+    saveDocumentToDrive,
+    navigate,
+    showToast,
+  } = useMarketplace();
   const [selectedOrderId, setSelectedOrderId] = useState<string>(orders[0]?.id || '');
 
   const activeOrder: OrderRecord | undefined =
     orders.find((o) => o.id === selectedOrderId) || orders[0];
 
-  const handleDownloadGstInvoice = (order: OrderRecord) => {
-    const content = [
+  const buildGstInvoiceText = (order: OrderRecord) =>
+    [
       'NARESH BHAI FOOTWEAR MARKETPLACE - TAX INVOICE (GST)',
       `Invoice No: INV-2026-${order.orderNumber}`,
       `GSTIN: 27AABCN4482K1Z4`,
@@ -26,6 +34,8 @@ export const OrdersPage: React.FC = () => {
       `Courier: ${order.courierName} | Tracking: ${order.trackingNumber}`,
     ].join('\n');
 
+  const handleDownloadGstInvoice = (order: OrderRecord) => {
+    const content = buildGstInvoiceText(order);
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -34,6 +44,11 @@ export const OrdersPage: React.FC = () => {
     link.click();
     URL.revokeObjectURL(url);
     showToast(`GST Invoice downloaded for #${order.orderNumber}`);
+  };
+
+  const handleSaveInvoiceToDrive = async (order: OrderRecord) => {
+    const content = buildGstInvoiceText(order);
+    await saveDocumentToDrive(`GST_Invoice_${order.orderNumber}.txt`, content, 'text/plain');
   };
 
   const handleReorder = (order: OrderRecord) => {
@@ -96,7 +111,7 @@ export const OrdersPage: React.FC = () => {
                   All India Delivery to {activeOrder.shippingAddress} · Shipping: FREE
                 </p>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <span className="px-3 py-1 rounded-full bg-primary/10 text-primary-hover font-label text-label-sm font-medium">
                   {activeOrder.orderStatus}
                 </span>
@@ -106,6 +121,16 @@ export const OrdersPage: React.FC = () => {
                   className="px-4 py-2 rounded-lg border border-border bg-surface-container hover:bg-surface-dim font-body text-body-sm text-text-primary transition-colors"
                 >
                   Download GST Invoice
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSaveInvoiceToDrive(activeOrder)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    add_to_drive
+                  </span>
+                  <span>Save to Drive</span>
                 </button>
               </div>
             </div>

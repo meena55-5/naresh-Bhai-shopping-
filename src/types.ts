@@ -9,7 +9,27 @@ export type PageRoute =
   | 'contact'
   | 'support'
   | 'marketing'
-  | 'checkout';
+  | 'checkout'
+  | 'drive';
+
+export interface DriveFileItem {
+  id: string;
+  name: string;
+  mimeType: string;
+  size?: string;
+  modifiedTime?: string;
+  webViewLink?: string;
+  iconLink?: string;
+  parents?: string[];
+  trashed?: boolean;
+}
+
+export interface CustomerProfile {
+  uid: string;
+  displayName: string;
+  phoneNumber: string;
+  role: 'customer';
+}
 
 export type Language = 'en' | 'hi';
 
