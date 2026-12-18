@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'nareshboy341@gmail.com';
+    }
+
+    // Product photography uploaded by authenticated Sellers or Admin
+    match /products/{sellerUid}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn() &&
+        (request.auth.uid == sellerUid || isAdmin()) &&
+        request.resource != null &&
+        request.resource.size < 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin() || (isSignedIn() && request.auth.uid == sellerUid);
+    }
+
+    // Seller KYC & GST documents (strictly private to owner and Admin)
+    match /seller_kyc/{sellerUid}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == sellerUid || isAdmin());
+      allow write: if isSignedIn() &&
+        (request.auth.uid == sellerUid || isAdmin()) &&
+        request.resource != null &&
+        request.resource.size < 5 * 1024 * 1024 &&
+        (request.resource.contentType.matches('image/.*') || request.resource.contentType == 'application/pdf');
+      allow delete: if isAdmin();
+    }
+
+    // Default deny for any other Storage path
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

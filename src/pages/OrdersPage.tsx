@@ -8,9 +8,11 @@ export const OrdersPage: React.FC = () => {
     orders,
     payments,
     products,
+    adminSettings,
     addToCart,
     requestOrderAction,
     saveDocumentToDrive,
+    openTrackingForOrder,
     navigate,
     showToast,
   } = useMarketplace();
@@ -30,7 +32,7 @@ export const OrdersPage: React.FC = () => {
       `Items: ${order.itemSummary}`,
       `Total Pairs: ${order.totalPairs}`,
       `Payment Method: ${order.paymentMethod} (${order.paymentStatus})`,
-      `Total Amount (incl. 12% GST): INR ${order.totalAmount}`,
+      `Total Amount (incl. ${adminSettings.gstRatePct ?? 12}% GST): INR ${order.totalAmount}`,
       `Courier: ${order.courierName} | Tracking: ${order.trackingNumber}`,
     ].join('\n');
 
@@ -115,6 +117,16 @@ export const OrdersPage: React.FC = () => {
                 <span className="px-3 py-1 rounded-full bg-primary/10 text-primary-hover font-label text-label-sm font-medium">
                   {activeOrder.orderStatus}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => openTrackingForOrder(activeOrder.orderNumber, activeOrder.trackingNumber)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-body text-body-sm font-medium transition-colors shadow-sm"
+                >
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    local_shipping
+                  </span>
+                  <span>Track My Order</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => handleDownloadGstInvoice(activeOrder)}
@@ -260,9 +272,11 @@ export const OrdersPage: React.FC = () => {
                   <span
                     className={`px-2.5 py-1 rounded-full font-label text-label-sm font-medium ${
                       order.orderStatus === 'Delivered'
-                        ? 'bg-success/15 text-text-primary'
+                        ? 'bg-emerald-50 text-emerald-700'
+                        : order.orderStatus === 'Refunded'
+                        ? 'bg-blue-50 text-[#1d4ed8]'
                         : order.orderStatus === 'Cancelled'
-                        ? 'bg-error/15 text-text-primary'
+                        ? 'bg-red-50 text-red-700'
                         : 'bg-primary/10 text-primary-hover'
                     }`}
                   >
@@ -270,10 +284,16 @@ export const OrdersPage: React.FC = () => {
                   </span>
                   <button
                     type="button"
-                    onClick={() => setSelectedOrderId(order.id)}
-                    className="px-3.5 py-1.5 rounded-lg border border-border bg-surface font-body text-body-sm text-text-primary hover:bg-surface-container"
+                    onClick={() => {
+                      setSelectedOrderId(order.id);
+                      openTrackingForOrder(order.orderNumber, order.trackingNumber);
+                    }}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 font-body text-body-sm font-medium transition-colors"
                   >
-                    Track
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      local_shipping
+                    </span>
+                    <span>Track My Order</span>
                   </button>
                   <button
                     type="button"

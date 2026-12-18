@@ -12,12 +12,11 @@ export const MarketplaceFooter: React.FC = () => {
           <div className="flex items-center gap-3">
             <BrandLogoMark size="sm" />
             <span className="font-headline text-title-lg text-on-primary">
-              Naresh Bhai Footwear
+              Naresh Bhai Shopping
             </span>
           </div>
           <p className="font-body text-body-sm text-on-primary/85 max-w-md">
-            Your trusted destination for performance running shoes, everyday sneakers, trail boots,
-            handcrafted leather formals, and factory-direct B2B wholesale trade across India.
+            India&apos;s trusted footwear shopping destination for men&apos;s shoes, women&apos;s sandals &amp; heels, kids footwear, sports shoes, and verified B2B wholesale collections.
           </p>
         </div>
 
@@ -58,7 +57,7 @@ export const MarketplaceFooter: React.FC = () => {
             onClick={() => navigate('marketing')}
             className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
           >
-            Referrals, Affiliates &amp; PWA
+            Shopping Rewards &amp; Referrals
           </button>
           <button
             type="button"
@@ -71,8 +70,22 @@ export const MarketplaceFooter: React.FC = () => {
 
         <div className="flex flex-col gap-2">
           <h3 className="font-title text-body-md font-semibold text-on-primary mb-1">
-            Orders &amp; Support
+            Shop &amp; Support
           </h3>
+          <button
+            type="button"
+            onClick={() => navigate('categories')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            All 10 Footwear Categories
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('deals')}
+            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
+          >
+            Best Deals &amp; Special Offers
+          </button>
           <button
             type="button"
             onClick={() => navigate('orders')}
@@ -94,20 +107,13 @@ export const MarketplaceFooter: React.FC = () => {
           >
             Customer Support &amp; FAQs
           </button>
-          <button
-            type="button"
-            onClick={() => navigate('checkout')}
-            className="text-left font-body text-body-sm text-on-primary/85 hover:text-accent transition-colors"
-          >
-            Shopping Bag &amp; Checkout
-          </button>
         </div>
       </div>
 
       <div className="border-t border-secondary/30 py-4 px-6">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <p className="font-label text-label-sm text-on-primary/80">
-            © 2026 Naresh Bhai Footwear Marketplace. All rights reserved.
+            © 2026 Naresh Bhai Shopping. All rights reserved.
           </p>
           <button
             type="button"

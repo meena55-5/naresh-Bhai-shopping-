@@ -13,12 +13,23 @@ export const CheckoutPage: React.FC = () => {
     user,
     customerProfile,
     setIsPhoneAuthModalOpen,
+    deliveryAddresses,
+    selectedAddress,
+    adminSettings,
   } = useMarketplace();
 
-  const [buyerName, setBuyerName] = useState(customerProfile?.displayName || 'Vikram Mehta');
-  const [buyerPhone, setBuyerPhone] = useState(user?.phoneNumber || '+91 98201 44510');
-  const [shippingAddress, setShippingAddress] = useState('14 Marine Drive, Marine Lines, Mumbai');
-  const [pinCode, setPinCode] = useState('400001');
+  const [buyerName, setBuyerName] = useState(
+    customerProfile?.displayName || selectedAddress?.recipientName || 'Vikram Mehta'
+  );
+  const [buyerPhone, setBuyerPhone] = useState(
+    user?.phoneNumber || selectedAddress?.phone || '+91 98201 44510'
+  );
+  const [shippingAddress, setShippingAddress] = useState(
+    selectedAddress
+      ? `${selectedAddress.street}, ${selectedAddress.city}, ${selectedAddress.state}`
+      : '14 Marine Drive, Marine Lines, Mumbai'
+  );
+  const [pinCode, setPinCode] = useState(selectedAddress?.pinCode || '400001');
   const [paymentMethod, setPaymentMethod] = useState('Google Pay (UPI)');
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState('');
@@ -29,6 +40,16 @@ export const CheckoutPage: React.FC = () => {
     if (user?.phoneNumber) setBuyerPhone(user.phoneNumber);
   }, [customerProfile?.displayName, user?.phoneNumber]);
 
+  const applySavedAddress = (addrId: string) => {
+    const found = deliveryAddresses.find((a) => a.id === addrId);
+    if (!found) return;
+    setBuyerName(found.recipientName);
+    setBuyerPhone(found.phone);
+    setShippingAddress(`${found.street}, ${found.city}, ${found.state}`);
+    setPinCode(found.pinCode);
+    showToast(`Delivery address set to ${found.label}`);
+  };
+
   const subtotal = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const totalPairs = cart.reduce((sum, item) => sum + item.quantity, 0);
   const hasWholesale = cart.some((item) => item.mode === 'wholesale');
@@ -38,9 +59,12 @@ export const CheckoutPage: React.FC = () => {
   else if (appliedCoupon === 'NARESH250') discount = Math.min(250, subtotal);
   else if (totalPairs >= 2 && !hasWholesale) discount = Math.round(subtotal * 0.1);
 
-  const shippingFee = subtotal >= 999 || subtotal === 0 ? 0 : 79;
+  const freeThreshold = adminSettings.freeShippingThreshold ?? 999;
+  const gstPct = adminSettings.gstRatePct ?? 12;
+  const shippingFee = subtotal >= freeThreshold || subtotal === 0 ? 0 : 79;
   const finalTotal = Math.max(0, subtotal - discount + shippingFee);
-  const gstIncluded = Math.round(finalTotal * 0.12);
+  const gstIncluded = Math.round((finalTotal * gstPct) / 100);
+  const codAllowed = adminSettings.codEnabled && finalTotal <= adminSettings.maxCodAmount;
 
   const handleApplyCoupon = () => {
     const code = couponCode.trim().toUpperCase();
@@ -55,6 +79,14 @@ export const CheckoutPage: React.FC = () => {
   const handleCheckoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (cart.length === 0) return;
+    if (paymentMethod.includes('COD') && !codAllowed) {
+      showToast(
+        !adminSettings.codEnabled
+          ? 'Cash on Delivery is currently disabled by Admin. Please choose UPI or Card.'
+          : `COD is limited to orders up to ₹${adminSettings.maxCodAmount.toLocaleString('en-IN')}. Please select UPI/Card/NEFT.`
+      );
+      return;
+    }
     setIsSubmitting(true);
     try {
       await placeOrder({
@@ -210,9 +242,25 @@ export const CheckoutPage: React.FC = () => {
 
             {/* Delivery & COD Verification Form */}
             <section className="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-4">
-              <h2 className="font-headline text-title-lg text-text-primary">
-                Delivery Address &amp; Contact
-              </h2>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-headline text-title-lg text-text-primary">
+                  Delivery Address &amp; Contact
+                </h2>
+                {deliveryAddresses.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {deliveryAddresses.map((addr) => (
+                      <button
+                        key={addr.id}
+                        type="button"
+                        onClick={() => applySavedAddress(addr.id)}
+                        className="px-2.5 py-1 rounded-lg border border-border bg-surface-dim hover:border-primary font-label text-[11px] font-semibold"
+                      >
+                        Use {addr.label} ({addr.pinCode})
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="font-label text-label-sm text-text-primary font-medium">
@@ -275,8 +323,15 @@ export const CheckoutPage: React.FC = () => {
                     <option>PhonePe / Paytm (UPI)</option>
                     <option>HDFC / ICICI Credit &amp; Debit Card</option>
                     <option>NetBanking / B2B NEFT</option>
-                    <option>Cash on Delivery (COD)</option>
+                    {codAllowed && <option>Cash on Delivery (COD)</option>}
                   </select>
+                  {!codAllowed && (
+                    <span className="font-label text-[11px] text-amber-800">
+                      {!adminSettings.codEnabled
+                        ? 'COD disabled by Admin'
+                        : `COD available up to ₹${adminSettings.maxCodAmount.toLocaleString('en-IN')}`}
+                    </span>
+                  )}
                 </div>
               </div>
             </section>
@@ -321,13 +376,15 @@ export const CheckoutPage: React.FC = () => {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-text-secondary">All-India Courier (Delhivery / BlueDart)</span>
+                <span className="text-text-secondary">
+                  All-India Courier (Free above ₹{freeThreshold.toLocaleString('en-IN')})
+                </span>
                 <span className="tabular-nums text-success font-medium">
                   {shippingFee === 0 ? 'FREE' : `₹${shippingFee}`}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-text-secondary">Included GST (12%)</span>
+                <span className="text-text-secondary">Included GST ({gstPct}%)</span>
                 <span className="tabular-nums text-text-secondary">
                   ₹{gstIncluded.toLocaleString('en-IN')}
                 </span>

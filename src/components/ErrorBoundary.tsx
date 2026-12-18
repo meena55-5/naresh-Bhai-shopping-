@@ -37,13 +37,34 @@ export class ErrorBoundary extends Component<Props, State> {
             <p className="font-body text-body-sm text-text-secondary">
               The marketplace encountered an unexpected error. Please reload to continue.
             </p>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="w-fit px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium transition-colors"
-            >
-              Reload Marketplace
-            </button>
+            {this.state.errorMessage && (
+              <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg text-xs font-mono text-red-700 dark:text-red-300 break-words">
+                {this.state.errorMessage}
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium transition-colors"
+              >
+                Reload Marketplace
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    sessionStorage.clear();
+                  } catch {
+                    // Ignore storage clear errors
+                  }
+                  window.location.reload();
+                }}
+                className="px-4 py-2.5 rounded-lg border border-border text-text-secondary hover:bg-surface-dim font-body text-body-sm transition-colors"
+              >
+                Clear Cache &amp; Reload
+              </button>
+            </div>
           </div>
         </div>
       );

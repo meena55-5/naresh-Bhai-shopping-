@@ -20,6 +20,13 @@ import {
   initializeFirestore,
   type Firestore,
 } from 'firebase/firestore';
+import {
+  getDownloadURL,
+  getStorage,
+  ref as storageRef,
+  uploadBytesResumable,
+  type FirebaseStorage,
+} from 'firebase/storage';
 import firebaseConfig from '../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
@@ -42,6 +49,14 @@ function createFirestoreInstance(): Firestore {
 
 export const db = createFirestoreInstance();
 export const auth = getAuth(app);
+export const storage: FirebaseStorage | null = (() => {
+  try {
+    return getStorage(app);
+  } catch (err) {
+    console.warn('Firebase Storage initialization notice:', err);
+    return null;
+  }
+})();
 
 if (typeof window !== 'undefined') {
   setPersistence(auth, browserLocalPersistence).catch((err) => {
@@ -276,6 +291,68 @@ export function handleFirestoreError(
   };
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
+}
+
+export async function uploadMarketplaceFile(
+  file: File,
+  pathPrefix: string,
+  onProgress?: (pct: number) => void
+): Promise<string> {
+  if (!storage) {
+    throw new Error(
+      'Firebase Storage is not initialized. Verify storageBucket in firebase-applet-config.json.'
+    );
+  }
+  if (!file.type.startsWith('image/') && file.type !== 'application/pdf') {
+    throw new Error('Only image files (JPG, PNG, WebP) or PDF documents are supported.');
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error('File exceeds the 5 MB limit. Please upload a smaller image.');
+  }
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 60);
+  const fullPath = `${pathPrefix}/${Date.now()}_${safeName}`;
+  const fileRef = storageRef(storage, fullPath);
+
+  return new Promise<string>((resolve, reject) => {
+    const task = uploadBytesResumable(fileRef, file, {
+      contentType: file.type,
+    });
+    task.on(
+      'state_changed',
+      (snapshot) => {
+        if (snapshot.totalBytes > 0) {
+          onProgress?.(Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100));
+        }
+      },
+      (err) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (msg.includes('storage/unauthorized') || msg.includes('storage/unauthenticated')) {
+          reject(
+            new Error(
+              'Firebase Storage upload denied. Deploy storage.rules in Firebase Console > Storage > Rules and ensure you are signed in.'
+            )
+          );
+        } else if (msg.includes('storage/bucket-not-found') || msg.includes('404')) {
+          reject(
+            new Error(
+              'Firebase Storage bucket not activated yet. Enable Storage in Firebase Console for project robotic-year-g6t0w.'
+            )
+          );
+        } else {
+          reject(new Error(`Firebase Storage error: ${msg}`));
+        }
+      },
+      async () => {
+        try {
+          const url = await getDownloadURL(task.snapshot.ref);
+          resolve(url);
+        } catch (err) {
+          reject(err);
+        }
+      }
+    );
+  });
 }
 
 export async function testConnection(): Promise<void> {

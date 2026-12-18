@@ -3,8 +3,13 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { MarketplaceProvider, useMarketplace } from './context/MarketplaceContext';
 import { MarketplaceHeader } from './components/MarketplaceHeader';
 import { MarketplaceFooter } from './components/MarketplaceFooter';
+import { BottomNav } from './components/BottomNav';
 import { BagDrawer } from './components/BagDrawer';
+import { AddressSelectorModal } from './components/AddressSelectorModal';
 import { HomePage } from './pages/HomePage';
+import { CategoriesPage } from './pages/CategoriesPage';
+import { BestDealsPage } from './pages/BestDealsPage';
+import { AccountPage } from './pages/AccountPage';
 import { ProductDetailsPage } from './pages/ProductDetailsPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrdersPage } from './pages/OrdersPage';
@@ -17,6 +22,7 @@ import { SupportHelpPage } from './pages/SupportHelpPage';
 import { MarketingHubPage } from './pages/MarketingHubPage';
 import { GoogleDrivePage } from './pages/GoogleDrivePage';
 import { CustomerPhoneAuthModal } from './components/CustomerPhoneAuthModal';
+import { CustomerShipmentTrackingModal } from './components/CustomerShipmentTrackingModal';
 import { AdminAuthGate } from './components/AdminAuthGate';
 
 const MarketplaceShell: React.FC = () => {
@@ -26,6 +32,12 @@ const MarketplaceShell: React.FC = () => {
     switch (route) {
       case 'home':
         return <HomePage />;
+      case 'categories':
+        return <CategoriesPage />;
+      case 'deals':
+        return <BestDealsPage />;
+      case 'account':
+        return <AccountPage />;
       case 'product':
         return <ProductDetailsPage />;
       case 'checkout':
@@ -62,18 +74,21 @@ const MarketplaceShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-text-primary font-body antialiased">
+    <div className="min-h-screen flex flex-col bg-surface text-text-primary font-body antialiased pb-16 md:pb-0">
       <MarketplaceHeader />
       {renderActivePage()}
       <MarketplaceFooter />
+      <BottomNav />
       <BagDrawer />
+      <AddressSelectorModal />
       <CustomerPhoneAuthModal />
+      <CustomerShipmentTrackingModal />
 
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 max-w-sm bg-neutral text-on-primary px-4 py-3 rounded-xl shadow-lg border border-secondary/30 flex items-center gap-2.5"
+          className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 max-w-sm bg-neutral text-on-primary px-4 py-3 rounded-xl shadow-lg border border-secondary/30 flex items-center gap-2.5"
         >
           <span className="material-symbols-outlined text-accent text-[20px]" aria-hidden="true">
             check_circle

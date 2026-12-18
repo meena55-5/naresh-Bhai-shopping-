@@ -88,13 +88,13 @@ export const BusinessRegistrationPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => navigate('seller')}
-            className="font-body text-body-sm text-text-secondary hover:text-primary px-3 py-2"
+            className="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-body text-[13px] font-semibold"
           >
-            Seller Dashboard
+            Become a Marketplace Seller (+91 OTP) →
           </button>
           <button
             type="button"

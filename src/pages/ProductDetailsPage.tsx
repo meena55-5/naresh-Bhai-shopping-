@@ -4,8 +4,18 @@ import { useMarketplace } from '../context/MarketplaceContext';
 import { SmartImage } from '../components/SmartImage';
 
 export const ProductDetailsPage: React.FC = () => {
-  const { selectedProduct, products, language, toggleLanguage, addToCart, navigate } =
-    useMarketplace();
+  const {
+    selectedProduct,
+    approvedProducts: products,
+    language,
+    toggleLanguage,
+    addToCart,
+    navigate,
+    isApprovedBusinessCustomer,
+    shoppingMode,
+  } = useMarketplace();
+
+  const isPubliclyApproved = selectedProduct.approvalStatus === 'Approved';
 
   const galleryThumbs = useMemo(
     () => [
@@ -20,7 +30,10 @@ export const ProductDetailsPage: React.FC = () => {
   const [activeThumbIdx, setActiveThumbIdx] = useState(0);
   const [selectedColor, setSelectedColor] = useState(selectedProduct.colors[0] || 'Cobalt Blue');
   const [selectedSize, setSelectedSize] = useState(selectedProduct.sizes[1] || 'UK 7');
-  const [orderMode, setOrderMode] = useState<'retail' | 'wholesale'>('retail');
+  const [orderMode, setOrderMode] = useState<'retail' | 'wholesale'>(
+    shoppingMode === 'wholesale' && isApprovedBusinessCustomer ? 'wholesale' : 'retail'
+  );
+  const [wholesaleLots, setWholesaleLots] = useState(1);
   const [showVideoModal, setShowVideoModal] = useState(false);
 
   const relatedProducts = useMemo(
@@ -42,11 +55,15 @@ export const ProductDetailsPage: React.FC = () => {
   };
 
   const handleAdd = (goCheckout: boolean) => {
+    if (orderMode === 'wholesale' && !isApprovedBusinessCustomer) {
+      navigate('register');
+      return;
+    }
     addToCart(selectedProduct, {
       size: selectedSize,
       color: selectedColor,
       mode: orderMode,
-      quantity: orderMode === 'wholesale' ? selectedProduct.moq : 1,
+      quantity: orderMode === 'wholesale' ? selectedProduct.moq * wholesaleLots : 1,
     });
     if (goCheckout) {
       navigate('checkout');
@@ -137,7 +154,7 @@ export const ProductDetailsPage: React.FC = () => {
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
               <span className="font-label text-label-sm text-primary font-medium">
-                Brand: {selectedProduct.brand} · Manufacturer: {selectedProduct.manufacturer}
+                Brand: {selectedProduct.brand} · Seller: {selectedProduct.sellerName || selectedProduct.manufacturer}
               </span>
               <span className="font-label text-label-sm text-text-primary font-medium tabular-nums">
                 {selectedProduct.rating.toFixed(1)} ★ ({selectedProduct.reviewCount} Reviews)
@@ -146,6 +163,12 @@ export const ProductDetailsPage: React.FC = () => {
             <h1 className="font-headline text-headline-lg text-text-primary">
               {selectedProduct.name}
             </h1>
+            {!isPubliclyApproved && (
+              <div className="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-body text-[13px]">
+                <strong>{selectedProduct.approvalStatus}:</strong> This seller product is hidden from customers until approved by Admin.
+                {selectedProduct.rejectionReason ? ` Reason: ${selectedProduct.rejectionReason}` : ''}
+              </div>
+            )}
           </div>
 
           {/* Retail vs Wholesale Pricing Box */}
@@ -174,7 +197,13 @@ export const ProductDetailsPage: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => setOrderMode('wholesale')}
+              onClick={() => {
+                if (isApprovedBusinessCustomer) {
+                  setOrderMode('wholesale');
+                } else {
+                  navigate('register');
+                }
+              }}
               className={`text-left flex flex-col gap-0.5 p-2 rounded-lg transition-colors ${
                 orderMode === 'wholesale' ? 'bg-surface ring-2 ring-primary' : 'hover:bg-surface/60'
               }`}
@@ -184,14 +213,63 @@ export const ProductDetailsPage: React.FC = () => {
                   ? `थोक मूल्य (MOQ: ${selectedProduct.moq} जोड़ी)`
                   : `Wholesale Price (MOQ: ${selectedProduct.moq} Pairs)`}
               </span>
-              <div className="flex items-baseline gap-2">
-                <span className="font-headline text-headline-md text-primary tabular-nums">
-                  ₹{selectedProduct.wholesalePrice.toLocaleString('en-IN')}
-                </span>
-                <span className="font-label text-label-sm text-text-secondary">/ pair</span>
-              </div>
+              {isApprovedBusinessCustomer ? (
+                <div className="flex items-baseline gap-2">
+                  <span className="font-headline text-headline-md text-primary tabular-nums">
+                    ₹{selectedProduct.wholesalePrice.toLocaleString('en-IN')}
+                  </span>
+                  <span className="font-label text-label-sm text-text-secondary">/ pair</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-1.5 text-text-secondary mt-0.5">
+                  <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">
+                    lock
+                  </span>
+                  <span className="font-label text-label-sm font-medium text-primary">
+                    Register Business to Unlock
+                  </span>
+                </div>
+              )}
             </button>
           </div>
+
+          {orderMode === 'wholesale' && isApprovedBusinessCustomer && (
+            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+              <div>
+                <p className="font-label text-label-sm text-[#1d4ed8] font-semibold">
+                  Bulk Carton Quantity ({wholesaleLots} × {selectedProduct.moq} ={' '}
+                  {wholesaleLots * selectedProduct.moq} Pairs)
+                </p>
+                <p className="font-label text-[11px] text-text-secondary tabular-nums">
+                  Lot Subtotal: ₹
+                  {(
+                    wholesaleLots *
+                    selectedProduct.moq *
+                    selectedProduct.wholesalePrice
+                  ).toLocaleString('en-IN')}
+                </p>
+              </div>
+              <div className="inline-flex items-center border border-blue-300 rounded-lg bg-white">
+                <button
+                  type="button"
+                  onClick={() => setWholesaleLots((l) => Math.max(1, l - 1))}
+                  className="px-3 py-1.5 font-semibold"
+                >
+                  −
+                </button>
+                <span className="px-3 py-1.5 font-body text-body-sm font-bold tabular-nums">
+                  {wholesaleLots * selectedProduct.moq}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setWholesaleLots((l) => l + 1)}
+                  className="px-3 py-1.5 font-semibold"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Stock & MOQ */}
           <div className="flex flex-wrap items-center gap-4">
@@ -259,22 +337,26 @@ export const ProductDetailsPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"
+              disabled={!isPubliclyApproved}
               onClick={() => handleAdd(false)}
-              className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-6 py-3 rounded-lg transition-colors"
+              className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-medium px-6 py-3 rounded-lg transition-colors disabled:opacity-50"
             >
               <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                 shopping_bag
               </span>
               <span>
-                {orderMode === 'wholesale'
-                  ? `Add Bulk Lot (${selectedProduct.moq} Pairs)`
+                {!isPubliclyApproved
+                  ? 'Awaiting Admin Approval'
+                  : orderMode === 'wholesale'
+                  ? `Add Bulk Lot (${selectedProduct.moq * wholesaleLots} Pairs)`
                   : 'Add to Cart'}
               </span>
             </button>
             <button
               type="button"
+              disabled={!isPubliclyApproved}
               onClick={() => handleAdd(true)}
-              className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 bg-neutral hover:bg-neutral/90 text-on-primary font-body text-body-sm font-medium px-6 py-3 rounded-lg transition-colors"
+              className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 bg-neutral hover:bg-neutral/90 text-on-primary font-body text-body-sm font-medium px-6 py-3 rounded-lg transition-colors disabled:opacity-50"
             >
               <span>Buy Now (Retail / Bulk)</span>
             </button>
